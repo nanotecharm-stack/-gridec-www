@@ -360,21 +360,21 @@ footer .flang:active,.qa-q:active,.ct-act button:active,#fmd .att button:active{
   grid-template-columns:repeat(12,minmax(0,1fr));
   grid-template-areas:"eye eye eye eye eye eye eye eye eye eye eye eye" "head head head head head head head . side side side side";
   align-items:start;align-content:start;column-gap:24px;row-gap:0;max-width:none;margin:0;
-  padding:102px var(--hx) clamp(40px,3.2vw,46px);}
+  padding:104px var(--hx) clamp(32px,3.4vw,48px);}
 h1{font-size:calc(clamp(48px,4.6vw,74px) * var(--hs));font-weight:500;margin-top:20px;text-wrap:balance;}
 .hcol{display:contents;}
 .hero .eyebrow{grid-area:eye;color:var(--brand-ink);text-transform:none;letter-spacing:.04em;}
 .hero .eyebrow::before{background:var(--brand-ink);}
 .hero h1{grid-area:head;position:relative;z-index:3;color:var(--fg-head);width:max-content;max-width:100%;
-  line-height:1.05;letter-spacing:0;margin-top:14px;}
+  line-height:1.05;letter-spacing:0;margin-top:var(--gap);}
 @media (max-width:1099px){.hero h1 br.d{display:none;}}
 .hero h1 .nb{white-space:nowrap;}
 .hero h1 .ac{font-style:normal;color:var(--fg-head);}
-.hside{position:relative;z-index:3;grid-area:side;padding-top:18px;}
+.hside{position:relative;z-index:3;grid-area:side;padding-top:calc(var(--gap) + 4px);}
 .hero .hp{margin:0;max-width:none;font-size:18px;line-height:1.5;color:var(--fg-mid);}
 html[lang="hy"] .hero .hp{font-size:16px;line-height:1.6;}
-.acts{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:26px;}
-.hero .acts .btn{font-size:15px;padding:15px 16px 15px 22px;gap:14px;}
+.acts{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap);margin-top:var(--s5);}
+.hero .acts .btn{font-size:15px;padding:var(--gap) var(--gap) var(--gap) var(--s5);gap:var(--gap);}
 .hero .acts .btn.gh{display:inline-block;background:none;box-shadow:none;padding:0;border-radius:0;margin-left:8px;
   font-size:15px;font-weight:500;color:var(--fg-mid);text-decoration:underline;text-underline-offset:4px;
   text-decoration-color:var(--c-ink-plate-a3);}
@@ -408,7 +408,7 @@ html[lang="hy"] .hero .hp{font-size:16px;line-height:1.6;}
 }
 @media (max-width:767px){
   .hgrid{grid-template-columns:1fr;grid-template-areas:"eye" "head" "side";padding:104px clamp(20px,4vw,24px) 32px;gap:0;}
-  .hside{padding-top:22px;}
+  .hside{padding-top:var(--s5);}
   .hero h1{width:auto;max-width:none;font-size:calc(clamp(36px,10vw,44px) * var(--hs));}
   .hero .hp{font-size:16.5px;}
   .hphoto img{aspect-ratio:4/3;object-fit:cover;object-position:94% 50%;}
