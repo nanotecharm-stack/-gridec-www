@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1774" height="887" viewBox="0 0 1774 887" fill="none" stroke="#414740" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<title>Workshop / main distribution board / single-line overview</title>
+<style>
+text{font-family:"Arial Narrow","DejaVu Sans",sans-serif;font-style:italic;fill:#383f3b;stroke:none;font-size:19px;letter-spacing:1px}
+.small text,text.small{font-size:15px}
+.code{font-size:23px}
+.fine{stroke-width:1.35}
+.cu{stroke:#9c5939}
+.cu text{fill:#914e30}
+@media(max-width:480px){.fine{stroke-width:1.9} .small{opacity:.78}}
+</style>
+<defs>
+ <g id="br"><path d="M0 0v23m-7-7 14 14m-14 0 14-14M0 53l-18-34M0 53V80"/><circle cy="53" r="3.5" fill="#49493f"/><path d="M-12 43h-9V32h-6" stroke-width="1.6"/></g>
+ <g id="km"><path d="M0 0v12m-7 0H7M0 39l-16-29M0 39v15"/><circle cy="39" r="3"/></g>
+ <g id="node"><circle r="5.2" fill="#414740"/></g>
+ <g id="out"><use href="#node"/><use href="#br"/><path d="M0 80v60"/><circle cy="145" r="5"/><path d="M0 150v31"/></g>
+ <g id="starter"><use href="#node"/><use href="#br"/><use href="#km" y="80"/><path d="M0 134v6m0 10v48"/><circle cy="145" r="5"/><path d="M-9 172l11-10m-5 13 11-10m-5 13 11-10" stroke-width="1.6"/><circle cy="226" r="28"/><text x="-10" y="228" class="code">M</text><text x="-11" y="245" class="small">3~</text></g>
+ <g id="panel"><use href="#out"/><path d="M-29 181h58v36h-58zM-29 217l58-36"/><path d="M-29 217l58-36v36z" fill="#414740" opacity=".42"/></g>
+ <g id="lamp"><use href="#out"/><circle cy="201" r="20"/><path d="M-14 187l28 28m-28 0 28-28"/></g>
+ <g id="grid"><path d="M0 42V500M-9 80H9M-9 498H9"/></g>
+</defs>
+<!-- Drawing frame, zone references and switchboard enclosure -->
+<g class="fine" opacity=".65">
+<path d="M0 64H1647V832H0M0 94H1647M1617 94V832M306 64v30m268-30v30m268-30v30m268-30v30m268-30v30M1617 303h30m-30 212h30m-30 212h30"/>
+<g class="small" text-anchor="middle"><text x="172" y="86">01</text><text x="440" y="86">02</text><text x="708" y="86">03</text><text x="976" y="86">04</text><text x="1244" y="86">05</text><text x="1508" y="86">06</text><text x="1632" y="209">A</text><text x="1632" y="414">B</text><text x="1632" y="625">C</text></g>
+<path d="M503 136H1595V492H503Z" stroke-dasharray="24 7 3 7"/>
+<path d="M493 482H1603M493 464H1603M508 144h56M508 152h42"/>
+</g>
+<g stroke-width="1" opacity=".22" stroke-dasharray="20 6 2 6" transform="translate(0 69)">
+<use href="#grid" x="560"/><use href="#grid" x="721"/><use href="#grid" x="882"/><use href="#grid" x="1043"/><use href="#grid" x="1204"/><use href="#grid" x="1365"/><use href="#grid" x="1526"/>
+</g>
+<!-- Incoming feeder and main bus -->
+<path d="M615 102v41m-10-25 10-16 10 16"/><text x="640" y="122">T1 / 0.4 kV</text>
+<use href="#br" x="615" y="143"/><text x="633" y="187">QF0</text>
+<path d="M615 223V328" stroke-width="3.5"/>
+<circle cx="615" cy="270" r="19"/><text x="517" y="276">3×TA</text>
+<path d="M530 328H1561" stroke-width="6"/><use href="#node" x="615" y="328"/>
+<text x="521" y="311" class="code">MDB</text><text x="1290" y="313">3P+N   400/230 V   50 Hz</text>
+<!-- Three voltage and current channels grouped at the incoming feeder -->
+<g class="cu" stroke-width="3">
+<path d="M615 225H819M634 270H819"/><circle cx="615" cy="225" r="4" fill="#9c5939"/>
+<rect x="698" y="215" width="50" height="20"/><text x="695" y="205" class="small">3×FU</text>
+<path d="M819 163h171v133H819z"/><path d="M825 169h159v121H825z" stroke-width="1.3"/>
+<text x="836" y="231">U</text><text x="836" y="276">I</text><text x="835" y="192" class="small">A1</text>
+<path d="M990 210h76v-32h158" stroke-dasharray="11 6"/><path d="M1213 170l12 8-12 8"/>
+<text x="1084" y="166" class="small">RS-485</text><text x="1084" y="202" class="small">Modbus RTU</text>
+</g>
+<text x="873" y="193" class="code">PQA</text>
+<rect x="864" y="204" width="106" height="57" rx="2"/>
+<path d="M869 232h96m-48-24v49" class="fine" opacity=".55"/>
+<path d="M870 232q12-34 24 0t24 0t24 0t24 0" class="cu"/>
+<path d="M869 275h8m10 0h8m10 0h8m10 0h8m10 0h8m10 0h8" stroke-width="4"/>
+<text x="1239" y="185">X2</text>
+<g class="fine"><path d="M1282 150H1577V261H1282zM1282 185H1577m-295 38H1577M1341 150v111"/>
+<g class="small"><text x="1294" y="174">A1</text><text x="1354" y="174">PQ ANALYZER</text><text x="1294" y="210">TA</text><text x="1354" y="210">L1 / L2 / L3</text><text x="1294" y="248">X2</text><text x="1354" y="248">RS-485 / A · B · GND</text></g></g>
+<!-- Outgoing motor, distribution and lighting circuits -->
+<g transform="translate(0 328)">
+<use href="#starter" x="560"/><use href="#starter" x="721"/><use href="#starter" x="882"/>
+<use href="#panel" x="1043"/><use href="#panel" x="1204"/><use href="#lamp" x="1365"/><use href="#lamp" x="1526"/>
+<g><text x="578" y="44">QF1</text><text x="739" y="44">QF2</text><text x="900" y="44">QF3</text><text x="1061" y="44">QF4</text><text x="1222" y="44">QF5</text><text x="1383" y="44">QF6</text><text x="1544" y="44">QF7</text>
+<text x="578" y="108">KM1</text><text x="739" y="108">KM2</text><text x="900" y="108">KM3</text></g>
+<g class="small"><text x="577" y="151">X1:1</text><text x="738" y="151">X1:2</text><text x="899" y="151">X1:3</text><text x="1060" y="151">X1:4</text><text x="1221" y="151">X1:5</text><text x="1382" y="151">X1:6</text><text x="1543" y="151">X1:7</text></g>
+<text x="601" y="232">M1</text><text x="762" y="232">M2</text><text x="923" y="232">M3</text><text x="1085" y="205">DB1</text><text x="1246" y="205">DB2</text><text x="1398" y="207">EL1</text><text x="1557" y="207">EL2</text>
+</g>
+<!-- Feeder index -->
+<g class="fine"><path d="M0 534H470V784H0M0 569H470M0 600H470M0 631H470M0 662H470M0 693H470M0 724H470M0 755H470M34 534v250m93-250v250m106-250v250"/>
+<g class="small">
+<text x="51" y="558">REF.</text><text x="144" y="558">LOAD</text><text x="251" y="558">MDB / 01</text>
+<text x="51" y="591">QF1</text><text x="144" y="591">M1</text><text x="251" y="591">COMPRESSOR</text>
+<text x="51" y="622">QF2</text><text x="144" y="622">M2</text><text x="251" y="622">PUMP</text>
+<text x="51" y="653">QF3</text><text x="144" y="653">M3</text><text x="251" y="653">EXTRACT FAN</text>
+<text x="51" y="684">QF4</text><text x="144" y="684">DB1</text><text x="251" y="684">WORKSHOP</text>
+<text x="51" y="715">QF5</text><text x="144" y="715">DB2</text><text x="251" y="715">OFFICE</text>
+<text x="51" y="746">QF6</text><text x="144" y="746">EL1</text><text x="251" y="746">LIGHTING / A</text>
+<text x="51" y="777">QF7</text><text x="144" y="777">EL2</text><text x="251" y="777">LIGHTING / B</text>
+</g></g>
+<g class="fine"><path d="M1105 724H1617M1105 762H1617M1105 800H1617M1105 724v108M1230 724v108M1505 724v108M1561 724v108"/>
+<text x="1121" y="750">SLD–01</text><text x="1250" y="750">MDB / 400 V</text><text x="1518" y="750">REV</text><text x="1574" y="750">01</text>
+<text x="1250" y="788" class="small">SINGLE LINE DIAGRAM</text></g>
+</svg>

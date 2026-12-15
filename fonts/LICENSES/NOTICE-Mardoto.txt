@@ -1,0 +1,12 @@
+Mardoto, files from https://github.com/vahanhovh/mardoto (fonts/woff), downloaded 2026-12-08.
+The repository LICENSE file is Apache 2.0. The font files themselves state SIL OFL 1.1 (name table below). Both allow commercial web use, self-hosting and subsetting.
+
+[name 0] Copyright 2017 The Mardoto Project Authors (https://github.com/vahanhovh/mardoto)
+[name 1] Mardoto
+[name 2] Regular
+[name 5] Version 1.000
+[name 8] Google
+[name 9] Christian Robertson, Vahan Hovhannisyan
+[name 11] http://Google.com
+[name 13] This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+[name 14] http://scripts.sil.org/OFL

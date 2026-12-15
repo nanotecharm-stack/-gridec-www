@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1774 887" width="1774" height="887" fill="none" stroke="#35463f" stroke-width="3" stroke-linejoin="round">
+<title>3P+N · PQ analyzer — Modbus RTU — gateway — Modbus TCP — PC</title>
+<style>@media(max-width:490px){.protocol{display:none}text{font-size:36px}.bus text{font-size:31px}}</style>
+<defs>
+ <g id="keys"><rect width="25" height="16" rx="3"/><path d="M7 8h11" stroke-width="2"/></g>
+ <g id="terminal"><rect width="27" height="26"/><circle cx="13.5" cy="13" r="7"/><path d="M9 17l9-9"/></g>
+ <g id="trace"><path d="M0 0q15-35 30 0t30 0t30 0t30 0t30 0"/></g>
+ <g id="dot" fill="#a85a31" stroke="none"><circle r="6"/></g>
+</defs>
+<g opacity=".48" stroke-width="1.6">
+ <path d="M498 132H1630M498 108v49m350-49v49m316-49v49m444-49v49M480 495H1640M498 470v48m350-48v48m316-48v48m444-48v48"/>
+ <path d="M498 157V470M848 157V470M1164 157V470M1608 157V470" stroke-dasharray="15 10"/>
+</g>
+<!-- Single-line functional view. Voltage and CT measurement channels are grouped. -->
+<path d="M0 682H540" stroke-width="6"/><path d="M515 668l28 14-28 14M105 665l-18 34m32-34-18 34m32-34-18 34"/>
+<circle cx="230" cy="682" r="6" fill="#35463f"/><circle cx="395" cy="682" r="25"/>
+<path d="M230 682V541H614V435M230 637V605M395 657v-57h329V435"/>
+<rect x="218" y="589" width="24" height="48"/>
+<g font-family="monospace" font-size="30" stroke="none" fill="#364f46"><text x="36" y="637">3P+N</text><text x="438" y="528">U</text><text x="438" y="588">I</text><text x="322" y="745">3× CT</text></g>
+<!-- Power quality analyzer -->
+<rect x="548" y="185" width="250" height="250" rx="9" stroke-width="5"/>
+<rect x="558" y="195" width="230" height="230" rx="5" stroke-width="1.6"/>
+<rect x="576" y="223" width="194" height="142" rx="3"/>
+<path d="M578 248H769M578 343H769M590 235h40m80 0h46M590 354h27m13 0h26m13 0h26m13 0h42" stroke-width="2"/>
+<path d="M594 295h156m-78-45v91m-40-91v91m80-91v91" stroke-width="1.2" opacity=".55"/>
+<use href="#trace" x="597" y="285"/><use href="#trace" x="597" y="307" stroke="#ad6036"/>
+<g stroke-width="2.4"><use href="#keys" x="576" y="386"/><use href="#keys" x="610" y="386"/><use href="#keys" x="644" y="386"/><use href="#keys" x="678" y="386"/><use href="#keys" x="712" y="386"/><use href="#keys" x="746" y="386"/></g>
+<!-- Gateway -->
+<rect x="968" y="196" width="136" height="228" rx="5" stroke-width="4"/>
+<g stroke-width="2"><use href="#terminal" x="982" y="208"/><use href="#terminal" x="1009" y="208"/><use href="#terminal" x="1036" y="208"/><use href="#terminal" x="1063" y="208"/></g>
+<path d="M968 246h136m-136 122h136M980 260h112v94H980zM990 278h44m-44 14h26m-26 14h33m-33 14h21m-21 14h40"/>
+<circle cx="1072" cy="279" r="5"/><circle cx="1072" cy="299" r="5"/><circle cx="1072" cy="319" r="5"/>
+<path d="M1004 378h64v27h-17v9h-30v-9h-17zM1013 380v11m9-11v11m9-11v11m9-11v11m9-11v11m9-11v11"/>
+<!-- Workstation -->
+<rect x="1300" y="203" width="272" height="169" rx="6" stroke-width="4"/>
+<path d="M1313 216h246v133h-246zM1411 372v38l-29 11v5h108v-5l-29-11v-38M1426 361h20M1313 236h246m-198 0v113"/>
+<path d="M1321 251h30m-30 13h22m-22 13h30m-30 13h20m-20 13h30m-30 13h15M1378 249v84h165M1378 277h165m-165 28h165" stroke-width="2"/>
+<path d="M1378 310h23v-24h31v10h18v-34h29v16h20v-11h25v22h18" stroke="#a75a30" stroke-width="4"/>
+<g stroke="#a75a30" stroke-width="5"><path d="M798 310H968M1104 310H1300"/><use href="#dot" x="798" y="310"/><use href="#dot" x="968" y="310"/><use href="#dot" x="1104" y="310"/><use href="#dot" x="1300" y="310"/></g>
+<g text-anchor="middle" font-family="monospace" font-size="30" fill="#273f36" stroke="none">
+<text x="673" y="476">PQ</text><text x="1036" y="476">GW</text><text x="1436" y="476">PC</text>
+<g class="bus"><text x="883" y="293">RS-485</text><text x="1202" y="293">Ethernet</text></g>
+<g class="protocol" font-size="24"><text x="883" y="346">Modbus RTU</text><text x="1202" y="346">Modbus TCP</text></g>
+</g></svg>

@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://gridec.am/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gridec.am/"/>
-    <xhtml:link rel="alternate" hreflang="hy" href="https://gridec.am/hy/"/>
-  </url>
-  <url><loc>https://gridec.am/hy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gridec.am/"/>
-    <xhtml:link rel="alternate" hreflang="hy" href="https://gridec.am/hy/"/>
-  </url>
-  <url><loc>https://gridec.am/partners/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gridec.am/partners/"/>
-    <xhtml:link rel="alternate" hreflang="hy" href="https://gridec.am/hy/partners/"/>
-  </url>
-  <url><loc>https://gridec.am/hy/partners/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gridec.am/partners/"/>
-    <xhtml:link rel="alternate" hreflang="hy" href="https://gridec.am/hy/partners/"/>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gridec.am/hy/company/about/</loc></url>
+  <url><loc>https://gridec.am/en/company/about/</loc></url>
+  <url><loc>https://gridec.am/hy/company/cooperation/</loc></url>
+  <url><loc>https://gridec.am/en/company/cooperation/</loc></url>
+  <url><loc>https://gridec.am/hy/</loc></url>
+  <url><loc>https://gridec.am/en/</loc></url>
+  <url><loc>https://gridec.am/hy/solutions/engineering-assessment/</loc></url>
+  <url><loc>https://gridec.am/en/solutions/engineering-assessment/</loc></url>
+  <url><loc>https://gridec.am/hy/solutions/</loc></url>
+  <url><loc>https://gridec.am/en/solutions/</loc></url>
+  <url><loc>https://gridec.am/hy/solutions/permanent-monitoring/</loc></url>
+  <url><loc>https://gridec.am/en/solutions/permanent-monitoring/</loc></url>
+  <url><loc>https://gridec.am/hy/solutions/supply-reliability/</loc></url>
+  <url><loc>https://gridec.am/en/solutions/supply-reliability/</loc></url>
+  <url><loc>https://gridec.am/hy/solutions/system-efficiency/</loc></url>
+  <url><loc>https://gridec.am/en/solutions/system-efficiency/</loc></url>
 </urlset>
