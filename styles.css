@@ -4056,3 +4056,7 @@ html[lang=hy] #fovl #fmd #ptfTypes button{font-size:15px;font-weight:300}
   @media(max-width:480px){#contact .act57{flex-direction:column;align-items:flex-start;gap:15px}}
   
 #contact .act57 a:focus-visible{outline:2px solid white;outline-offset:5px}
+
+/* Logo size (2026-12-15): 32 -> 40 px desktop, 26 -> 30 px phone */
+.logo{width:154px;height:40px}.logo img{height:40px}.logo::after{background-size:auto 40px}
+@media(max-width:640px){#top .logo,#top .logo img{height:30px;width:116px}#top .logo::after{background-size:auto 30px}}
