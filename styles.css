@@ -4134,3 +4134,13 @@ html:has(link[rel=canonical][href$="/hy/solutions/system-efficiency/"]) .edition
 html:has(link[rel=canonical][href$="/hy/solutions/permanent-monitoring/"]) .edition32.inner5 .related22 .wrap h2,
 html:has(link[rel=canonical][href$="/hy/solutions/"]) .edition32.inner5 #main .directory7 .v4-opt[href="/hy/solutions/supply-reliability/"] h2,
 html:has(link[rel=canonical][href$="/en/solutions/permanent-monitoring/"]) .edition32.inner5 #archive h2{text-wrap:balance}
+/* I.68 — design critique 1–3: one left edge for home sections on mobile; touch targets per standard */
+@media (max-width:800px){
+  .edition32.lookI4 .studio .join28 .shell > div{width:100%;margin-left:0;margin-right:0}
+}
+@media (max-width:860px){
+  .edition32.lookI4 .studio .fields .chapter{text-align:left;align-items:start}
+}
+.edition32 #footer footer .flist a{min-height:24px}
+.edition32 footer .fpp{min-height:44px}
+.edition32 #top:is(#top) .header-row .header-tools a.btn.btn-small{min-height:44px}
