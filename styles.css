@@ -3896,6 +3896,10 @@ html[lang=hy] .edition32.inner5 #main .answers22 .paired li strong{overflow-wrap
 @media(min-width:961px) and (max-width:1280px){
  html[lang=hy] .edition32.inner5.tpl-direction #main .answers22 .paired li{grid-template-columns:1fr;gap:.4em}
 }
+/* I.66 | Cooperation: the one-word HY H1 has no span, so the whole word carries the accent — Mardoto Regular 400. Local to this page only. */
+html[lang="hy"] body.edition32.inner5.page-cooperation #main .mast28-strand .text7 h1 {
+  font-weight: 400;
+}
 
 /* I.49.1 — application lists. Keep a shared line grid for label and explanation. */
 html[lang=hy] .edition32.inner5.tpl-direction #main .proof22 .answers22 details summary {
