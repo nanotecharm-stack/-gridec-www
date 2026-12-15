@@ -4056,7 +4056,20 @@ html[lang=hy] #fovl #fmd #ptfTypes button{font-size:15px;font-weight:300}
   @media(max-width:480px){#contact .act57{flex-direction:column;align-items:flex-start;gap:15px}}
   
 #contact .act57 a:focus-visible{outline:2px solid white;outline-offset:5px}
+/* I.62 — size by the lettering in the original 384.608 × 100 artwork. */
+.edition32 #top .logo {
+  --mark-h:clamp(36px, 3vw, 42px);
+  height:var(--mark-h);
+  width:calc(3.84608 * var(--mark-h));
+}
+.edition32 #top .logo img {width:100%;height:100%}
+.edition32 #top .logo::after {background-size:contain}
+.edition32 #footer footer.site-footer .fgrid .flg {width:146.15px;height:auto}
+@media(max-width:760px){
+ .edition32 #top .logo {--mark-h:32px}
+ .edition32 #footer footer.site-footer .fgrid .flg {width:138.46px}
+}
+@media(max-width:359px){
+ .edition32 #top .logo {--mark-h:29px}
+}
 
-/* Logo size (2026-12-15): 32 -> 40 px desktop, 26 -> 30 px phone */
-.logo{width:154px;height:40px}.logo img{height:40px}.logo::after{background-size:auto 40px}
-@media(max-width:640px){#top .logo,#top .logo img{height:30px;width:116px}#top .logo::after{background-size:auto 30px}}
