@@ -4073,3 +4073,13 @@ html[lang=hy] #fovl #fmd #ptfTypes button{font-size:15px;font-weight:300}
  .edition32 #top .logo {--mark-h:29px}
 }
 
+
+/* I.63 typography — (1) HY supply-reliability H1: keep the longest word whole below 390 px;
+   (2) EN lead under H1 on supply-reliability and engineering-assessment: above 1440 px grow like the other inner pages. */
+@media(max-width:389px){
+ html[lang="hy"] .edition32.inner5 #main .mast28-switchgear .text7 h1 {font-size:max(18px, min(6.65vw, 25px, calc((100vw - 58px) / 13)))}
+}
+@media(min-width:1441px){
+ html[lang="en"] .edition32.inner5 .mast28.mast28-switchgear .text7 p {font-size:min(1.25vw, max(18px, var(--lead32)))}
+ html[lang="en"] .edition32.inner5 .mast28.mast28-draft .text7 p {font-size:min(1.17vw, var(--lead32))}
+}
