@@ -4126,3 +4126,11 @@ html[lang="hy"] .edition32.inner5.tpl-direction .plate36.related22:has(a[href="/
     left:0; right:auto; width:90%; top:45%; height:auto; transform:translateY(-50%);
   }
 }
+/* I.67 — headings with a single word alone on the last line: balance only these (text and size unchanged); #archive h2 = new heading on permanent monitoring */
+html:has(link[rel=canonical][href$="/en/solutions/system-efficiency/"]) .edition32.inner5 .machine30 h2,
+html:has(link[rel=canonical][href$="/en/solutions/permanent-monitoring/"]) .edition32.inner5 .related22 .wrap h2,
+html:has(link[rel=canonical][href$="/en/company/cooperation/"]) .edition32.inner5 #partner0 h2,
+html:has(link[rel=canonical][href$="/hy/solutions/system-efficiency/"]) .edition32.inner5 .intro30 h2,
+html:has(link[rel=canonical][href$="/hy/solutions/permanent-monitoring/"]) .edition32.inner5 .related22 .wrap h2,
+html:has(link[rel=canonical][href$="/hy/solutions/"]) .edition32.inner5 #main .directory7 .v4-opt[href="/hy/solutions/supply-reliability/"] h2,
+html:has(link[rel=canonical][href$="/en/solutions/permanent-monitoring/"]) .edition32.inner5 #archive h2{text-wrap:balance}
