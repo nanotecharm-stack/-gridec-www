@@ -4083,3 +4083,6 @@ html[lang=hy] #fovl #fmd #ptfTypes button{font-size:15px;font-weight:300}
  html[lang="en"] .edition32.inner5 .mast28.mast28-switchgear .text7 p {font-size:min(1.25vw, max(18px, var(--lead32)))}
  html[lang="en"] .edition32.inner5 .mast28.mast28-draft .text7 p {font-size:min(1.17vw, var(--lead32))}
 }
+
+/* I.65 — HY supply-reliability closing block: break the two-phrase heading by meaning, not with one word left alone. */
+html[lang="hy"] .edition32.inner5.tpl-direction .plate36.related22:has(a[href="/hy/solutions/permanent-monitoring/"]) .wrap h2 {text-wrap:balance}
