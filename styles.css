@@ -2602,7 +2602,7 @@ body.inner5.tpl-offer main .v4-entries .v4-entry h2{font-size:clamp(23px,1.95vw,
  mask-image:radial-gradient(ellipse 14.35% 31.55% at 18.17% 69.15%,var(--stop)),radial-gradient(ellipse 14.35% 31.55% at 50% 69.15%,var(--stop)),radial-gradient(ellipse 14.35% 31.55% at 81.94% 69.15%,var(--stop))
 }
 .rotors29:before,.rotors29:after{
- content:"";background:url('/img/fans-i6.png') center/100% auto no-repeat;
+ content:"";background:url('/img/fans-i6.webp') center/100% auto no-repeat;
  mask-image:radial-gradient(ellipse 14.35% 31.55% at 50% 69.15%,#000 90%,#0008 94%,transparent 99%)
 }
 .rotors29:before{left:-63.74%}
