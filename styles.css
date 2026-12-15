@@ -4119,3 +4119,10 @@ html[lang=hy] #fovl #fmd #ptfTypes button{font-size:15px;font-weight:300}
 
 /* I.65 — HY supply-reliability closing block: break the two-phrase heading by meaning, not with one word left alone. */
 html[lang="hy"] .edition32.inner5.tpl-direction .plate36.related22:has(a[href="/hy/solutions/permanent-monitoring/"]) .wrap h2 {text-wrap:balance}
+/* GRIDEC | home HY + EN | voltage dip, variant B: align with .chapter */
+@media(min-width:861px){
+  .edition32.lookI4 .studio #studies .drawing463 {margin-left:0;}
+  .edition32.lookI4 .studio #studies .drawing463 > img.studies-dip {
+    left:0; right:auto; width:90%; top:45%; height:auto; transform:translateY(-50%);
+  }
+}
