@@ -17,3 +17,10 @@
   main .pair37:has(details[data-gd-close]) {background-color:var(--paper40,#fbfaf6) !important}
   main [data-gd-moving] {overflow:hidden;overflow:clip;overflow-anchor:none;box-sizing:border-box;contain:layout}
 }
+
+/* I.63.1 • pair37 button keeps one width in both states: both labels share one grid cell, only the current one is visible. */
+.edition32.page-cooperation main .pair37 .use17 > summary {display:inline-grid;grid-template-columns:auto auto;align-items:center;justify-items:start}
+.edition32.page-cooperation main .pair37 .use17 > summary > :is(.expand20,.close20) {grid-area:1/1;display:block}
+.edition32.page-cooperation main .pair37 .use17 > summary > svg {grid-area:1/2}
+.edition32.page-cooperation main .pair37 .use17:not([open]) > summary > .close20,
+.edition32.page-cooperation main .pair37 .use17[open] > summary > .expand20 {visibility:hidden}
