@@ -26,11 +26,13 @@
 <link rel="preload" href="/fonts/mardoto-400-core.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');(function(){var d=document.documentElement,s;addEventListener('pagereveal',function(e){var v=e.viewTransition,n=function(){};if(v){v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone.catch(n)}});try{s=window.previewLanguageState||JSON.parse(sessionStorage.getItem('gridecLang'));sessionStorage.removeItem('gridecLang')}catch(e){}if(!s||Date.now()-s.t>8000)return;d.classList.add('swap');var done=0;function go(){if(done||!document.getElementById('footer'))return;done=1;document.querySelectorAll('main details.v4-det').forEach(function(el,i){if(s.open&&s.open.includes(i))el.open=true});var l=document.querySelectorAll('main > .studio > *,main > :not(.studio)'),e=l[s.i],y=0;var anchor=s.anchor&&document.getElementById(s.anchor);if(s.end)y=1e7;else if(anchor)y=anchor.getBoundingClientRect().top+scrollY-s.offset;else if(!s.top&&e){var r=e.getBoundingClientRect();y=r.top+scrollY+s.f*r.height-s.o}scrollTo({top:Math.max(0,y),behavior:'instant'});var h=document.getElementById('top'),k=document.querySelector('.hero, .photo-hero');if(h&&k){h.classList.toggle('solid',scrollY>k.offsetHeight-90);h.classList.toggle('scrolled',scrollY>12)}document.querySelectorAll('footer .rv').forEach(function(x){x.classList.add('in')});if(anchor){var restore=function(){scrollTo({top:anchor.getBoundingClientRect().top+scrollY-s.offset,behavior:'instant'})};if(document.fonts)document.fonts.ready.then(restore);addEventListener('load',restore,{once:true})}if(s.end){var b=function(){scrollTo({top:1e7,behavior:'instant'})};addEventListener('load',function(){b();setTimeout(b,120)})}setTimeout(function(){d.classList.remove('swap')},700)}addEventListener('pagereveal',go);document.addEventListener('DOMContentLoaded',go)})();</script>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/disclosures.css">
 <link rel="expect" href="#footer" blocking="render">
 <link rel="prefetch" href="/en/company/cooperation/">
 <link rel="prefetch" href="/fonts/overused-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="prefetch" href="/fonts/overused-grotesk-head.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/site.js" defer></script>
+<script src="/disclosures.js" defer></script>
 <script src="/form.js" defer></script>
 
 

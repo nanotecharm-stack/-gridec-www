@@ -1,0 +1,19 @@
+/* GRIDEC I.63 • content only. Keep the header menu independent. */
+@media (prefers-reduced-motion:no-preference) {
+  main :is(.answers22,.pair37,.cases30) details > summary {
+    transition:color 220ms ease, border-color 220ms ease, background-color 220ms ease;
+  }
+  main :is(.answers22,.pair37) details > summary svg,
+  main .cases30 details > summary::after {
+    transition:transform 320ms cubic-bezier(.22,1,.36,1),color 220ms ease;
+  }
+  main :is(.answers22,.pair37) details[data-gd-close] > summary svg {
+    transform:rotate(0deg) !important;
+  }
+  main .cases30 details[data-gd-close] > summary::after {
+    transform:translateY(-2px) rotate(45deg) !important;
+  }
+  main .pair37 {transition:background-color 320ms ease}
+  main .pair37:has(details[data-gd-close]) {background-color:var(--paper40,#fbfaf6) !important}
+  main [data-gd-moving] {overflow:hidden;overflow:clip;overflow-anchor:none;box-sizing:border-box;contain:layout}
+}
