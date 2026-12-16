@@ -4228,3 +4228,33 @@ html[lang=hy] .edition32.tpl-home #main :is(#studies, .atlas) h3 + p {
   }
   .edition32 #top .header-tools { gap: 6px; }
 }
+
+/* GRIDEC | Cooperation | System integrators */
+#partner3 .plot37.central-grid svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 555px;
+  margin: 0 auto;
+}
+#partner3 .central-grid text {
+  font: 400 18px var(--font-body);
+  fill: currentColor;
+}
+#partner3 .central-grid text.small { font-size: 17px; }
+@media (max-width: 600px) {
+  #partner3 .central-grid text,
+  #partner3 .central-grid text.small { font-size: 19px; }
+}
+#partner3 #partner3-example > summary {
+  max-width: 100%;
+  grid-template-columns: minmax(0, auto) auto;
+  white-space: normal;
+}
+
+/* GRIDEC Cooperation — examples */
+.edition32 .pair37 .plot37.plan svg {width:100%;max-width:555px;margin:auto;height:auto;display:block;overflow:visible}
+.edition32 .pair37 .plot37.plan text {font:400 18px var(--font-body);fill:#2b4e44}
+.edition32 .pair37 .plot37.plan text.hot {fill:#98491f;font-weight:500}
+.edition32 .pair37 .visual37 .plot37.plan figcaption {margin-bottom:24px}
+@media(max-width:600px){.edition32 .pair37 .plot37.plan text {font-size:20px}}
