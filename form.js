@@ -189,7 +189,7 @@
   }
   document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeAll); });
   document.querySelectorAll('[data-open-privacy]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openPrivacy(b); }); });
-  document.querySelectorAll('[data-open-form]').forEach(function (b) { b.addEventListener('click', function () { openForm(b); }); });
+  document.querySelectorAll('[data-open-form]').forEach(function (b) { b.addEventListener('click', function (e) { if (b.tagName === 'A') e.preventDefault(); var d = b.closest('details[open]'); if (d) d.open = false; openForm(b); }); });
   fovl.addEventListener('click', function (e) { if (e.target === fovl) closeAll(); });
   povl.addEventListener('click', function (e) { if (e.target === povl) closeAll(); });
   addEventListener('keydown', function (e) {

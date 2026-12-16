@@ -4144,3 +4144,61 @@ html:has(link[rel=canonical][href$="/en/solutions/permanent-monitoring/"]) .edit
 .edition32 #footer footer .flist a{min-height:24px}
 .edition32 footer .fpp{min-height:44px}
 .edition32 #top:is(#top) .header-row .header-tools a.btn.btn-small{min-height:44px}
+/* I.69 — critique-fix draft (2026-12-16): layout, arrows, footer digits, hero lead axis. No text, font, palette or image changes. */
+/* F2: sector rows get the same arrow as the other link lists; copper only on the active row */
+.edition32.lookI4 .studio .fields .places .sector03-row .go{display:block;width:18px;height:18px;color:#365749;justify-self:end;align-self:center}
+.edition32.lookI4 .studio .fields .places .sector03-row:is(.is-on,:hover,:focus-visible) .go{color:var(--metal38)}
+@media(min-width:901px){
+ .edition32.lookI4 .studio .fields .places .sector03-row{grid-template-columns:26px minmax(0,1fr) 18px}
+}
+@media(max-width:700px){
+ .edition32.lookI4 .studio .fields .places .sector03-row{grid-template-columns:minmax(0,24%) minmax(0,1fr) 18px}
+}
+/* F3: arrow meaning — → internal page; ↗ only for external or PDF. Collaboration rows and the solutions list are internal */
+.edition32.lookI4 .studio .join28 .people .go path{transform:none}
+.edition32.inner5.tpl-solutions .directory7 .v4-opt svg.arrow{transform:none}
+.edition32.inner5.tpl-solutions .directory7 .v4-opt svg.arrow path{transform:none}
+@media(max-width:900px){
+ .edition32.inner5.tpl-solutions .directory7 .v4-opt svg.arrow{transform:translateX(-4px)}
+}
+/* F5: hero lead on one axis with H1 and the button (768–960) */
+@media(max-width:960px){
+ .edition32.lookI4 #main .studio .opening .intro{align-items:flex-start}
+}
+/* F6: plain proportional digits in the footer, the same in HY and EN */
+footer .fcon,footer .fbrand .freg{font-variant-numeric:normal}
+/* F7: footer Privacy link on the left edge */
+.edition32 #footer footer .fbl .fpp{justify-self:start;justify-content:flex-start;text-align:left;padding-inline:0}
+/* F9: gap before Collaboration on the section scale (about 120 px in total) */
+@media(min-width:961px){
+ .edition32.lookI4 .studio section.alloy .fields{padding-bottom:12px}
+ .edition32.lookI4 .studio #partners.join28 .shell{align-items:start;padding-top:80px}
+}
+/* F10: one divider logic on home — section dividers run full width */
+.edition32.lookI4 .studio section.alloy .fields{border-top:0}
+.edition32.lookI4 .studio section.alloy{border-top:1px solid #c7d0ca}
+/* F12: home dip drawing not wider than needed on tablets */
+@media(min-width:601px) and (max-width:960px){
+ .edition32.lookI4 .studio #studies .drawing463 img.studies-dip{max-width:540px}
+}
+/* F13: engineering assessment — example first, then the outcome row (same order as the other solution pages) */
+@media(min-width:961px){
+ .inner5.tpl-direction .essay-engineering-assessment .v4-study{grid-template-columns:minmax(0,1fr)}
+ .essay-engineering-assessment figure.c7{grid-row:auto;grid-column:1;width:100%;max-width:840px;margin-inline:auto}
+ .essay-engineering-assessment .finding16{grid-column:1;grid-row:auto;display:flex;justify-content:space-between;align-items:center;gap:6%}
+ .essay16.essay-engineering-assessment .v4-result{max-width:62%}
+ .essay16.essay-engineering-assessment .finding16 .write35{margin:0;align-self:center;flex:none;max-width:40%}
+}
+/* B-03: EN and HY body measure not over about 75 characters (same width rule for both languages) */
+:where(.edition32.inner5 main) p{max-width:34em}
+@media(max-width:960px){
+ .essay-engineering-assessment .v4-box p{max-width:34em}
+}
+/* F25: contact action in the header on phones — envelope icon with the same accessible name */
+#top .header-tools .hd-contact .hd-mail{display:none}
+@media(max-width:640px){
+ #top .header-tools .btn.hd-contact{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
+ #top .header-tools .hd-contact .hd-mail{display:block;flex:none;width:20px;height:20px}
+ #top .header-tools .hd-contact span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #top .header-tools{gap:14px}
+}

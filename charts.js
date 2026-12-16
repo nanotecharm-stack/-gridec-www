@@ -16,7 +16,7 @@ export const hh = (j) => String(H[j]).padStart(2, '0') + ':00';
 
 // Three illustrations. type: 0 shutdown, 1 two working days, 2 new production line. L: example.graph.labels.
 export function paperPlot(type, L, width, uid, alt) {
-  const W = Math.max(244, Math.round(width)), small = W < 490, Ht = [small ? 300 : 310, small ? 285 : 320, small ? 310 : 325][type], F = small ? 12 : 14;
+  const W = Math.max(244, Math.round(width)), small = W < 490, Ht = [small ? 300 : 310, small ? 285 : 320, small ? 300 : 275][type], F = small ? 12 : 14;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Ht}" width="100%" role="img" aria-labelledby="${uid}-t"><title id="${uid}-t">${esc(alt)}</title>` +
     `<defs><pattern id="${uid}" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V6" stroke="${CU}" stroke-width="1.5"/></pattern></defs>`;
   const stripe = `url(#${uid})`;
@@ -72,7 +72,7 @@ export function paperPlot(type, L, width, uid, alt) {
 
 // Monitoring plot (inner SVG) at width w. active: 0 main supply, 1 area 1, 2 area 2; i: index of the time mark.
 export function monitorPlot(w, active, i, compare, uid) {
-  const small = w < 510, h = small ? 210 : 258, top = 27, z = h - 32, left = small ? 26 : 33, right = w - 12, F = small ? 11 : 13;
+  const small = w < 510, h = small ? 210 : 258, top = 27, z = h - 32, left = small ? 26 : 33, right = w - 12, F = small ? 12 : 13;
   const x = (t) => left + (right - left) * t / 24, y = (v) => z - (z - top) * v / 80, c = x(H[i]);
   let s = `<defs><pattern id="${uid}" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V6" stroke="${G}" opacity=".32" stroke-width="1.2"/></pattern></defs>`;
   const path = (d, col, sw = 1, dash = '', fill = 'none') => { s += `<path d="${d}" stroke="${col}" fill="${fill}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>`; };
