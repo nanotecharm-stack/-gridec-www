@@ -4202,3 +4202,29 @@ footer .fcon,footer .fbrand .freg{font-variant-numeric:normal}
  #top .header-tools .hd-contact span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #top .header-tools{gap:14px}
 }
+
+/* F24 — Armenian homepage descriptions, variant D */
+html[lang=hy] .edition32.tpl-home #main :is(#studies, .atlas) h3 + p {
+  font-weight: 400;
+}
+
+/* I.76 — preserve the same 3:1 crop on the plate and its mobile pseudo-element. */
+@media (max-width: 800px) {
+  .edition32.inner5.tpl-direction main .essay-supply-reliability ~ #related.plate36 {
+    --photo36: url('/img/records38-1680.webp');
+  }
+}
+@media (max-width: 480px) and (max-resolution: 1.5dppx) {
+  .edition32.inner5.tpl-direction main .essay-supply-reliability ~ #related.plate36 {
+    --photo36: url('/img/records38-1200.webp');
+  }
+}
+
+/* I.77 — fit both language labels and full touch targets on narrow phones. */
+@media (max-width: 359px) {
+  .edition32 #top .header-row {
+    width: calc(100% - 20px);
+    column-gap: 6px;
+  }
+  .edition32 #top .header-tools { gap: 6px; }
+}
