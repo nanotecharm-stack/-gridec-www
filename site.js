@@ -54,7 +54,13 @@
   const menu = document.querySelector('.mobile-menu');
   if (menu) {
     menu.addEventListener('toggle', () => top.classList.toggle('menu-open', menu.open));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+    // I.84: Escape closes the menu; when the focus was in the menu, it goes back to the menu button.
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      const inside = menu.contains(document.activeElement);
+      menu.open = false;
+      if (inside) menu.querySelector('summary').focus();
+    });
     menu.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
     document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   }
@@ -244,4 +250,92 @@
   if (location.hash) { openTarget(false); addEventListener('load', () => openTarget(false), { once: true }); }
 
   // GRIDEC 6.7: the charts of the four directions run from /charts.js (module, loaded on those pages only).
+
+  // I.84: compact header and the page title in the header (CSS: src/edition84.css).
+  // Compact after 80 px of scroll, normal again at 24 px or less (two limits, so small moves do not switch it).
+  // While the mobile menu is open, the state does not change. At load, after a reload in the middle of a page
+  // and after a step back in the history, the header takes the correct state at once, without motion.
+  // The title is visible only when the bottom edge of the H1 is under the compact header and the text fits in the
+  // free part of the row, in HY and in EN. Only on phones and tablets (≤ 1150 px, the breakpoint of the menu button):
+  // owner decision 17.12.2026 — the desktop header (> 1150 px) stays as in I.83, without compact state and title.
+  if (top) {
+    const ENTER = 80, EXIT = 24, SPACE = 20;
+    const title = top.querySelector('.hd-title');
+    const h1 = title && document.querySelector('main h1');
+    const narrow = matchMedia('(max-width: 1150px)'); // the same query as the CSS (src/edition84.css)
+    let compact = top.classList.contains('is-compact'), fits = false, small = 0, full = 0, settle = true;
+    let pair = null;
+    try { pair = title && JSON.parse(title.dataset.pair || 'null'); } catch (e) { /* no pair: own check only */ }
+    // free part of the row in the compact state: from the logo to the next visible part of the row
+    const room = () => {
+      const box = top.getBoundingClientRect();
+      const logo = top.querySelector('.logo').getBoundingClientRect();
+      const next = [...top.querySelector('.header-row').children]
+        .filter((el) => el !== title && !el.classList.contains('logo'))
+        .map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0 && r.left > logo.right)
+        .reduce((m, r) => Math.min(m, r.left), box.right);
+      const x = logo.right - box.left + SPACE;
+      return { x, w: Math.floor(next - box.left - SPACE - x) };
+    };
+    // put in the texts of the other language page for one measurement; returns the function that takes them out
+    const other = () => {
+      const undo = [];
+      const text = (el, v) => { if (el && v != null) { const old = el.textContent; el.textContent = v; undo.push(() => { el.textContent = old; }); } };
+      const attr = (el, n, v) => { if (el) { const old = el.getAttribute(n); el.setAttribute(n, v); undo.push(() => { if (old === null) el.removeAttribute(n); else el.setAttribute(n, old); }); } };
+      const locale = top.querySelector('.locale');
+      attr(top, 'lang', pair.lang);
+      attr(locale, 'lang', doc.lang);
+      text(locale && locale.querySelector('span'), pair.locale);
+      text(top.querySelector('.hd-contact span'), pair.discuss);
+      top.querySelectorAll('.nav a').forEach((a, i) => text(a, pair.nav && pair.nav[i]));
+      text(title, pair.title);
+      return () => undo.reverse().forEach((f) => f());
+    };
+    const quiet = (fn) => { top.classList.add('hd-still'); fn(); void top.offsetHeight; top.classList.remove('hd-still'); };
+    const measure = () => quiet(() => {
+      top.classList.remove('is-compact');
+      full = top.offsetHeight;
+      top.classList.add('is-compact');
+      small = top.offsetHeight;
+      fits = false;
+      if (title && h1 && narrow.matches) {
+        const own = room();
+        top.style.setProperty('--hd-title-x', own.x + 'px');
+        top.style.setProperty('--hd-title-w', Math.max(0, own.w) + 'px');
+        fits = own.w > 0 && title.scrollWidth <= own.w;
+        // the same check with the texts of the other language page: both fit, or the title stays hidden in both
+        if (fits && pair) {
+          const back = other();
+          const alt = room();
+          top.style.setProperty('--hd-title-w', Math.max(0, alt.w) + 'px');
+          fits = alt.w > 0 && title.scrollWidth <= alt.w;
+          back();
+          top.style.setProperty('--hd-title-w', Math.max(0, own.w) + 'px');
+        }
+      }
+      top.classList.toggle('is-compact', compact);
+      top.style.setProperty('--hd-gap', Math.max(0, full - small) + 'px');
+    });
+    const update = (instant) => {
+      if (menu && menu.open && narrow.matches) return; // frozen while the menu is open
+      const next = narrow.matches && (compact ? scrollY > EXIT : scrollY > ENTER);
+      const titleOn = next && fits && h1.getBoundingClientRect().bottom <= small;
+      const apply = () => { top.classList.toggle('is-compact', next); top.classList.toggle('has-title', titleOn); };
+      if (instant || settle) quiet(apply); else apply();
+      compact = next;
+    };
+    // one animation frame per kind of event (scroll, resize, fonts), so one never drops the other
+    const later = (fn) => { let frame = 0; return () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; fn(); }); }; };
+    measure(); update(true);
+    addEventListener('scroll', later(() => update(false)), { passive: true });
+    addEventListener('resize', later(() => { measure(); update(true); }));
+    // across the 1150 px breakpoint (window size, device rotation): the new state at once, without motion
+    narrow.addEventListener('change', () => { measure(); update(true); });
+    if (document.fonts) { document.fonts.ready.then(() => { measure(); update(true); }); document.fonts.addEventListener('loadingdone', later(() => { measure(); update(true); })); }
+    // the browser puts the page back at its old place after a reload: no motion for that first jump
+    addEventListener('load', () => { measure(); update(true); setTimeout(() => { settle = false; update(true); }, 300); }, { once: true });
+    if (document.readyState === 'complete') setTimeout(() => { settle = false; }, 300);
+    addEventListener('pageshow', (e) => { if (e.persisted) { measure(); update(true); } });
+    if (menu) menu.addEventListener('toggle', () => { if (!menu.open) update(false); });
+  }
 })();
