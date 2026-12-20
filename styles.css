@@ -4387,3 +4387,14 @@ summary>.w92{justify-items:start}
 /* Same width steps as .inner5 .wrap (finish.css): 87 % up to 1180 px, 88 % up to 960 px. */
 @media(min-width:851px) and (max-width:1180px){.edition32.inner5 .plant27 .plantGrid27{width:87%}}
 @media(min-width:851px) and (max-width:960px){.edition32.inner5 .plant27 .plantGrid27{width:88%}}
+
+/* I.95 — monitoring hero: more air between the text and the window (owner remark 20.12.2026).
+   EN "Continuous power monitoring" ran on one line up to the window frame (gap 45 px at 1920).
+   EN now wraps after "power"; HY keeps its two lines. From 801 to 1100 px the text column is
+   a little narrower, so the lede also stays clear of the window. */
+@media(min-width:801px){
+ .edition32.inner5:lang(en) .mast28-monitor .text7 h1{max-width:9.2em}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .edition32.inner5 .mast28.mast28-monitor .text7{width:max(40%,21rem)}
+}
