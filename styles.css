@@ -4359,3 +4359,19 @@ summary>.w92{justify-items:start}
 .lookI4 main .studio .copper img{animation:hero92-zoom 22s ease-out both;animation-delay:var(--hero92-delay,0s);transform-origin:50% 47%}
 @keyframes hero92-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.lookI4 main .studio .copper img{animation:none}}
+
+/* I.93 — logo hover. The mark leans like a gyroscope and its copper axis gets longer.
+   The wordmark does not move. Desktop pointer only; no motion when the user asks for less motion. */
+.logo .logo93{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.logo93 :is(.lg93-mark,.lg93-tip,.lg93-tail){transform-box:view-box;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.logo93 .lg93-mark{transform-origin:40px 58px}
+@media (hover:hover) and (pointer:fine){
+ .logo:hover .lg93-mark{transform:rotate(-9deg)}
+ .logo:hover .lg93-tip{transform:translate(2.8px,-4.2px)}
+ .logo:hover .lg93-tail{transform:translate(-2px,3px)}
+}
+.logo:focus-visible .lg93-mark{transform:rotate(-9deg)}
+.logo:focus-visible .lg93-tip{transform:translate(2.8px,-4.2px)}
+.logo:focus-visible .lg93-tail{transform:translate(-2px,3px)}
+@media (prefers-reduced-motion:reduce){.logo93 :is(.lg93-mark,.lg93-tip,.lg93-tail){transition:none;transform:none!important}}
+.swap .logo93 *{transition:none!important}
