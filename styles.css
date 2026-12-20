@@ -4431,3 +4431,10 @@ summary>.w92{justify-items:start}
 @media(prefers-reduced-motion:reduce){
  #fovl #fmd :is(.ferr,#ptfForm input,#ptfForm textarea){transition:none}
 }
+
+/* I.97 — no sideways jump when a dialog opens (owner remark 20.12.2026).
+   The form and privacy dialogs stop page scrolling (body overflow:hidden). The scrollbar then
+   disappeared and the page header moved right by its width (about 15 px), and back on close.
+   The space for the scrollbar is now always kept, so nothing moves. While a dialog is open,
+   that space shows as an empty scrollbar track. Phones have no such scrollbar. */
+html{scrollbar-gutter:stable}
