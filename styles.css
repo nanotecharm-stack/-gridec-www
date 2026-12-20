@@ -4375,3 +4375,15 @@ summary>.w92{justify-items:start}
 .logo:focus-visible .lg93-tail{transform:translate(-2px,3px)}
 @media (prefers-reduced-motion:reduce){.logo93 :is(.lg93-mark,.lg93-tip,.lg93-tail){transition:none;transform:none!important}}
 .swap .logo93 *{transition:none!important}
+
+/* I.94 — "Metering points" on the monitoring page sits on the page grid.
+   Before: own width (87 %, left 9.5 %), so the illustration went past the right edge of the grid,
+   and only 3 % lay between the list and the illustration.
+   Now: the same measure as the other sections, and the same columns as the next section (history27):
+   40 % text, 7 % air, 53 % illustration, width 81 % (max 1370 px). Phones (≤ 850 px) keep their own layout. */
+@media(min-width:851px){
+ .edition32.inner5 .plant27 .plantGrid27{width:81%;max-width:1370px;margin-inline:auto;grid-template-columns:40% 53%;column-gap:7%}
+}
+/* Same width steps as .inner5 .wrap (finish.css): 87 % up to 1180 px, 88 % up to 960 px. */
+@media(min-width:851px) and (max-width:1180px){.edition32.inner5 .plant27 .plantGrid27{width:87%}}
+@media(min-width:851px) and (max-width:960px){.edition32.inner5 .plant27 .plantGrid27{width:88%}}
