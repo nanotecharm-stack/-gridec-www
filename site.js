@@ -285,8 +285,9 @@
       const locale = top.querySelector('.locale');
       attr(top, 'lang', pair.lang);
       attr(locale, 'lang', doc.lang);
-      text(locale && locale.querySelector('span'), pair.locale);
-      text(top.querySelector('.hd-contact span'), pair.discuss);
+      // I.92: the label sits inside the size holder (.w92 > span); change only the label, never the holder.
+      text(locale && (locale.querySelector('.w92 > span') || locale.querySelector('span')), pair.locale);
+      text(top.querySelector('.hd-contact .w92 > span') || top.querySelector('.hd-contact span'), pair.discuss);
       top.querySelectorAll('.nav a').forEach((a, i) => text(a, pair.nav && pair.nav[i]));
       text(title, pair.title);
       return () => undo.reverse().forEach((f) => f());

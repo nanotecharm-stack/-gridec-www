@@ -4327,3 +4327,35 @@ html[lang=hy] .edition32.tpl-home #main :is(#studies, .atlas) h3 + p {
 /* site.js measures the title with the texts of the other language page for one moment (no paint):
    the EN font stack must then apply inside an HY page, as on the EN page itself. */
 .edition32 #top[lang="en"] { --font-body: 'Overused Grotesk', 'GRIDEC Symbols', 'GRIDEC Math', 'Helvetica Neue', Arial, sans-serif; }
+
+/* I.92 — buttons keep one size in HY and EN.
+   The build (src/pair92.mjs) gives each button label the label of the other language: <span class="w92" data-w92="…">.
+   The label and the invisible sizer share one grid cell, so the button takes the size of the longer label.
+   The sizer is drawn in the font of the other language, so its width is the width that label has on the other page. */
+.w92{display:inline-grid;justify-items:center;text-align:center}
+.w92>span,.w92::after{grid-area:1/1}
+.w92::after{content:attr(data-w92);visibility:hidden;pointer-events:none;user-select:none}
+html[lang=en] .w92::after{font-family:'Mardoto','GRIDEC Symbols','GRIDEC Math','Noto Sans Armenian',Sylfaen,sans-serif}
+html[lang=hy] .w92::after{font-family:'Overused Grotesk','GRIDEC Symbols','GRIDEC Math','Helvetica Neue',Arial,sans-serif}
+/* Secondary actions: HY uses var(--action49), weight 400 (edition49b.css); EN uses clamp(15px,1vw,18px), weight 500.
+   The sizer copies the size and weight of the other page. */
+html[lang=en] :is(a.more,.v4-btn,.link37,.cases30 summary) .w92::after{font-size:clamp(15px,12px + .25vw,16px);font-weight:400}
+html[lang=hy] :is(a.more,.v4-btn,.link37,.cases30 summary) .w92::after{font-size:clamp(15px,1vw,18px);font-weight:500}
+/* Language link: Mardoto in both; «English» 15px (14px up to 640px), «Հայերեն» 14px (finish.css). One line in the header. */
+#top .locale .w92,#top .hd-contact .w92{white-space:nowrap}
+#top .locale .w92::after{font-family:Mardoto,sans-serif;font-size:15px}
+html[lang=hy] #top .locale .w92::after{font-size:14px}
+@media(max-width:640px){#top .locale .w92::after{font-size:14px}}
+/* «View 4 more / Hide» already stacks its two labels; each of them now carries its sizer. */
+summary>.w92{justify-items:start}
+/* finish.css hides «summary span:first-child / :last-child»; the label inside the sizer is never hidden by it. */
+.cases30 details[open] summary .w92>span,.cases30 details:not([open]) summary .w92>span{display:block}
+
+/* I.92 — home hero photo: the slow zoom of the earlier hero (scale 1.12 → 1 in 22 s, once, on load).
+   The picture layer clips the photo, so it never covers the header or the lede.
+   On a HY ↔ EN switch the zoom goes on from where it was (--hero92-delay, set in the page head), so the photo does not jump.
+   Reduced motion: no zoom. */
+.lookI4 main .studio .copper picture{overflow:hidden}
+.lookI4 main .studio .copper img{animation:hero92-zoom 22s ease-out both;animation-delay:var(--hero92-delay,0s);transform-origin:50% 47%}
+@keyframes hero92-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.lookI4 main .studio .copper img{animation:none}}
