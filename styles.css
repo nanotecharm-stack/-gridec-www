@@ -4654,3 +4654,9 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
   --press-groove:linear-gradient(#b4bab3,#dcdfd9 45%,#eff0ec);
   --press-shadow:0 -1px 1px rgba(40,55,45,.10),0 1px 0 #fff,0 2px 1px rgba(40,55,45,.04);
 }
+
+/* I.107: home - one even background around the monitoring block: --paper40, the colour of the sectors block.
+   Before: monitoring was #f6f6f2, and the block above reached --paper40 only at its last pixel.
+   Now the block above reaches it at 78% of its height, so the space on both sides of the line is one colour. */
+.edition32 #main #monitoring.monitor{background:var(--paper40)}
+.edition32.lookI4 .studio #studies{background:linear-gradient(#f2eee9,var(--paper40) 78%)}
