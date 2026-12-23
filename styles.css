@@ -4647,3 +4647,10 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
 }
 /* Full-width blocks of the home page: the groove is as wide as the content, so its ends are visible. */
 .edition32 #main :is(#monitoring.monitor,.studio .alloy)::before{left:var(--gutter46);right:var(--gutter46)}
+
+/* I.106: the pressed divider lines of I.105 are quieter. Same groove, place and size; lighter walls,
+   no wide halo, a much weaker shade above. The light lip below stays, so the paper still looks pressed. */
+.edition32{
+  --press-groove:linear-gradient(#b4bab3,#dcdfd9 45%,#eff0ec);
+  --press-shadow:0 -1px 1px rgba(40,55,45,.10),0 1px 0 #fff,0 2px 1px rgba(40,55,45,.04);
+}
