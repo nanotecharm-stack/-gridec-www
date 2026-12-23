@@ -4598,3 +4598,8 @@ html[lang=hy] .edition32.lookI4 #main #monitoring.monitor .note p{font-weight:40
    #studies and like HY, where this paragraph is already on that scale (I.49.2, I.62).
    Before: its own scale clamp(17px,1.2vw,21px). HY, weight, colour, line-height ratio and texts are unchanged. */
 html[lang=en] .edition32.lookI4 #main #monitoring.monitor .note p{font-size:var(--body32)}
+
+/* I.104: home, EN sectors - the row descriptions use the body scale (--body32), like the other home
+   descriptions and like HY, where these rows are already on that scale (I.49.2).
+   Before: 1rem from 861 px, 15px below, 14px on phones. HY, headings, weight, colour and texts are unchanged. */
+html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{font-size:var(--body32)}
