@@ -4603,3 +4603,47 @@ html[lang=en] .edition32.lookI4 #main #monitoring.monitor .note p{font-size:var(
    descriptions and like HY, where these rows are already on that scale (I.49.2).
    Before: 1rem from 861 px, 15px below, 14px on phones. HY, headings, weight, colour and texts are unchanged. */
 html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{font-size:var(--body32)}
+
+/* I.105: the divider lines between blocks are pressed into the paper without ink (owner's choice, variant 2).
+   A 3px groove in the paper tone with real ends: shaded upper wall, lighter lower wall, shade above, light lip
+   below. The old 1px border stays in place but is transparent, so nothing moves.
+   Not included: rows inside lists, buttons, fields, header, dark footer. */
+.edition32{
+  --press-groove:linear-gradient(#c9c9bc,#dfded3 55%,#f1f0e8);
+  --press-shadow:inset 0 1px 1px rgba(40,48,35,.50),0 -1px 1px rgba(60,60,45,.22),0 -2px 4px rgba(60,60,45,.12),0 1px 0 #fff,0 2px 2px #fff,0 1px 8px 2px rgba(80,72,45,.15);
+}
+.edition32 #main :is(
+  #monitoring.monitor,
+  .studio .alloy,
+  .spread37 .copy37+.copy37,
+  .pair37:not(:first-child)>.wrap,
+  .proof22.v4-spec>.wrap,
+  .history27>.wrap,
+  .cases30 .sheet30,
+  .cases30 .machine30,
+  .essay16 .v4-graph.c7,
+  .essay16 .finding16,
+  .reading30 .v4-graph.c7,
+  .reading30 .out30
+){position:relative;border-top-color:transparent}
+.edition32 #main :is(
+  #monitoring.monitor,
+  .studio .alloy,
+  .spread37 .copy37+.copy37,
+  .pair37:not(:first-child)>.wrap,
+  .proof22.v4-spec>.wrap,
+  .history27>.wrap,
+  .cases30 .sheet30,
+  .cases30 .machine30,
+  .essay16 .v4-graph.c7,
+  .essay16 .finding16,
+  .reading30 .v4-graph.c7,
+  .reading30 .out30
+)::before{
+  /* .alloy had an old unused ::before in I4.css: its opacity, mask and z-index are reset here */
+  content:"";position:absolute;inset:auto;top:-2px;left:0;right:0;width:auto;height:3px;border-radius:2px;pointer-events:none;
+  z-index:1;opacity:1;transform:none;filter:none;-webkit-mask:none;mask:none;mix-blend-mode:normal;
+  background:var(--press-groove);box-shadow:var(--press-shadow);
+}
+/* Full-width blocks of the home page: the groove is as wide as the content, so its ends are visible. */
+.edition32 #main :is(#monitoring.monitor,.studio .alloy)::before{left:var(--gutter46);right:var(--gutter46)}
