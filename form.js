@@ -175,14 +175,14 @@
   function closePrivacy() {
     povl.classList.remove('open');
     if (!fovl.classList.contains('open')) document.body.style.overflow = '';
-    if (ppFocus && document.contains(ppFocus)) ppFocus.focus();
+    if (ppFocus && document.contains(ppFocus)) ppFocus.focus({ preventScroll: true });
     ppFocus = null;
   }
   function closeAll() {
     if (povl.classList.contains('open')) { closePrivacy(); return; }
     var was = fovl.classList.contains('open');
     fovl.classList.remove('open'); document.body.style.overflow = '';
-    if (was && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+    if (was && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); // I.112: the page must not move when the window closes
     lastFocus = null;
   }
   function openForm(trigger) {
