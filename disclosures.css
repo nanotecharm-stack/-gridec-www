@@ -1,11 +1,12 @@
-/* GRIDEC I.63 • content only. Keep the header menu independent. */
+/* GRIDEC I.63 / I.109 • content only. Keep the header menu independent.
+   --gd-ms is the length of the current motion, set by disclosures.js. */
 @media (prefers-reduced-motion:no-preference) {
   main :is(.answers22,.pair37,.cases30) details > summary {
-    transition:color 220ms ease, border-color 220ms ease, background-color 220ms ease;
+    transition:color 240ms ease, border-color 240ms ease, background-color 240ms ease, font-weight var(--gd-ms,400ms) cubic-bezier(.33,0,.15,1);
   }
   main :is(.answers22,.pair37) details > summary svg,
   main .cases30 details > summary::after {
-    transition:transform 320ms cubic-bezier(.22,1,.36,1),color 220ms ease;
+    transition:transform var(--gd-ms,400ms) cubic-bezier(.33,0,.15,1),color 240ms ease;
   }
   main :is(.answers22,.pair37) details[data-gd-close] > summary svg {
     transform:rotate(0deg) !important;
@@ -13,9 +14,41 @@
   main .cases30 details[data-gd-close] > summary::after {
     transform:translateY(-2px) rotate(45deg) !important;
   }
-  main .pair37 {transition:background-color 320ms ease}
+  main .pair37 {transition:background-color 400ms ease}
   main .pair37:has(details[data-gd-close]) {background-color:var(--paper40,#fbfaf6) !important}
-  main [data-gd-moving] {overflow:hidden;overflow:clip;overflow-anchor:none;box-sizing:border-box;contain:layout}
+  main [data-gd-moving] {overflow-x:visible;overflow-y:hidden;overflow-y:clip;box-sizing:border-box}
+  /* The browser must not move the page to follow the content below while a list opens or closes. */
+  html[data-gd-active],html[data-gd-active] body {overflow-anchor:none}
+}
+/* I.109 • the bottom margin of the last paragraph stays inside the box in every state, so nothing changes when the
+   motion ends. This replaces contain:layout, which made Chrome move the page on Cooperation. */
+main :is(.answers22,.cases30) details, main .pair37 {display:flow-root}
+
+/* I.109 • a list that closes takes its closed look at the click, not when the motion ends. */
+.edition32.inner5.tpl-direction main .proof22 .answers22 details[data-gd-close] > summary {font-weight:400}
+.edition32.inner5.tpl-direction main .proof22 .answers22 details[data-gd-close] > summary:not(:hover) {color:#143d33}
+.edition32.inner5.tpl-direction main .proof22 .answers22 details[data-gd-close] > summary .fold35 {color:var(--ink35)}
+main .cases30 details[data-gd-close] > summary > .w92:first-child {display:inline-grid !important}
+main .cases30 details[data-gd-close] > summary > .w92:last-child {display:none !important}
+
+/* I.109 • the mark beside the title: same two states as in edition40.css, drawn so that the colour and the
+   thickness of the long line change smoothly. */
+.edition32.inner5.tpl-direction main .proof22 .answers22 details > summary::before {
+  color:#143d33;
+  background:linear-gradient(currentColor 0 0) left center/100% 1px no-repeat,
+   repeating-linear-gradient(#789088 0 1px,transparent 1px 8px) left top/36% 100% no-repeat;
+}
+.edition32.inner5.tpl-direction main .proof22 .answers22 details[open]:not([data-gd-close]) > summary::before,
+.edition32.inner5.tpl-direction main .proof22 .answers22 details > summary:is(:hover,:focus-visible)::before {
+  color:#ab592e;
+  background:linear-gradient(currentColor 0 0) left center/100% 3px no-repeat,
+   repeating-linear-gradient(#789088 0 1px,transparent 1px 8px) left top/36% 100% no-repeat;
+}
+.edition32.inner5.tpl-direction main .proof22 .answers22 details[data-gd-close] > summary:not(:hover,:focus-visible)::before {
+  color:#143d33;background-size:100% 1px,36% 100%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  main .answers22 details > summary::before {transition:color 240ms ease,background-size 240ms ease}
 }
 
 /* I.63.1 • pair37 button keeps one width in both states: both labels share one grid cell, only the current one is visible. */
@@ -24,3 +57,7 @@
 .edition32.page-cooperation main .pair37 .use17 > summary > svg {grid-area:1/2}
 .edition32.page-cooperation main .pair37 .use17:not([open]) > summary > .close20,
 .edition32.page-cooperation main .pair37 .use17[open] > summary > .expand20 {visibility:hidden}
+
+/* I.109 • on Windows the browser drew this text with coloured edges at rest and grey edges in motion, so the letters
+   blinked when the motion ended. The panel keeps its own layer, and the letters look the same all the time. */
+main :is(.answers22,.pair37,.cases30) details > :not(summary), main .pair37 .visual37 {will-change:opacity}
