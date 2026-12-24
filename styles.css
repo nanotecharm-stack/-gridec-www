@@ -4687,3 +4687,66 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
 .edition32.inner5 .point27 .info27 p::before,.edition32.inner5 .point27 .info27 p::after{visibility:hidden;pointer-events:none;user-select:none}
 .edition32.inner5 .point27 .info27 p::before{content:attr(data-size0);content:attr(data-size0) / ""}
 .edition32.inner5 .point27 .info27 p::after{content:attr(data-size1);content:attr(data-size1) / ""}
+
+/* I.111: enquiry form. 1) The window opens and closes softly. 2) Calmer proportions on computers: a wide sheet
+   (about 1.6 : 1) with contact details on the left and the enquiry on the right. Texts and field order are unchanged. */
+
+/* 1. Motion, for the form and the privacy window. display changes together with the fade (allow-discrete), so the
+   closed window is still display:none. An older browser opens and closes it at once, as before. */
+.edition32 .ovl{padding-block:clamp(20px,4vh,40px)}
+.edition32 .ovl:not(.open){pointer-events:none}
+.edition32 .ovl :is(#fmd,#pmd){clip-path:none;box-shadow:0 30px 90px rgba(8,28,21,.26)}
+.edition32 .ovl :is(#fmd,#pmd) .x{box-shadow:none}
+.edition32 .ovl #fmd .x{transition:transform .16s ease,background .24s ease,color .24s ease}
+@media(prefers-reduced-motion:no-preference){
+ .edition32 .ovl{opacity:0;transition:opacity 260ms cubic-bezier(.4,0,.6,1),display 260ms allow-discrete}
+ .edition32 .ovl.open{opacity:1;transition:opacity 420ms cubic-bezier(.25,.1,.25,1),display 420ms allow-discrete}
+ .edition32 .ovl :is(#fmd,#pmd){transform:translateY(12px);will-change:transform,opacity;transition:transform 260ms cubic-bezier(.4,0,.6,1)}
+ .edition32 .ovl.open :is(#fmd,#pmd){transform:none;transition:transform 620ms cubic-bezier(.16,.84,.24,1)}
+ @starting-style{
+  .edition32 .ovl.open{opacity:0}
+  .edition32 .ovl.open :is(#fmd,#pmd){transform:translateY(28px)}
+ }
+ .edition32 #fovl #f_done{animation:done111 480ms cubic-bezier(.25,.1,.25,1) 80ms both}
+}
+@keyframes done111{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.edition32 .ovl,.edition32 .ovl :is(#fmd,#pmd){transition:none}}
+
+/* 2. Proportions. The label of the button sits in its middle. */
+.edition32 #fovl #fmd #ptfSubmit{justify-content:center}
+@media(min-width:1100px){
+ .edition32 #fovl #fmd{width:min(1080px,100%);max-width:1080px}
+ .edition32 #fovl #fmd .in{padding:52px 64px 44px}
+ .edition32 #fovl #fmd .in #f_h3{margin-bottom:38px;padding-right:60px}
+ /* The cross ends on the same line as the fields and stands at the height of the heading. */
+ .edition32 #fovl #fmd .in .x{top:52px;right:50px;width:44px;height:44px}
+ .edition32 #fovl #fmd #ptfForm{grid-template-columns:minmax(0,336fr) minmax(0,552fr);grid-template-rows:auto auto auto minmax(96px,1fr) auto auto auto;column-gap:64px}
+ .edition32 #fovl #fmd #ptfForm>.fr{grid-column:1;grid-row:1/5;grid-template-columns:minmax(0,1fr);align-content:start;row-gap:38px;padding-bottom:0}
+ .edition32 #fovl #fmd #ptfForm>:is(.gl,.tps,#ptfMsg,#ptfMsgErr){grid-column:2}
+ .edition32 #fovl #fmd #ptfForm>#glApp{grid-row:1;margin:0 0 6px}
+ .edition32 #fovl #fmd #ptfForm>#ptfTypes{grid-row:2;grid-template-columns:minmax(0,1fr) 216px;column-gap:24px}
+ .edition32 #fovl #fmd #ptfForm>#glWhat{grid-row:3;margin:24px 0 0}
+ .edition32 #fovl #fmd #ptfForm>#ptfMsg{grid-row:4;height:100%;min-height:96px;resize:none}
+ .edition32 #fovl #fmd #ptfForm>#ptfMsgErr{grid-row:5}
+ /* The underlines of Phone and Message are on one level. The foot, under a thin rule: both notes and the button. */
+ .edition32 #fovl #fmd #ptfForm>#ptfDocs{grid-column:1/-1;grid-row:6;margin:20px 0 0;padding:26px 250px 0 0;border-top:1px solid #d9dfd8;font-size:13px;line-height:1.6}
+ .edition32 #fovl #fmd #ptfForm>.fpriv{grid-column:1/-1;grid-row:7;align-self:start;margin:4px 0 0;padding-right:250px}
+ .edition32 #fovl #fmd #ptfForm>.fbar{grid-column:2;grid-row:6/8;justify-self:end;align-self:start;margin:46px 0 0}
+ .edition32 #fovl #fmd #ptfSubmit{min-width:176px}
+}
+@media(min-width:641px) and (max-width:1099px){
+ .edition32 #fovl #fmd .in{padding:40px 44px 36px}
+ .edition32 #fovl #fmd .in .x{top:38px;right:30px}
+ .edition32 #fovl #fmd .in #f_h3{margin-bottom:34px}
+}
+@media(max-width:640px){
+ .edition32 #fovl #fmd .in #f_h3{margin-bottom:32px}
+ .edition32 #fovl #fmd .in .x{top:17px;right:8px;width:44px;height:44px}
+}
+/* Low screens: the whole form still fits. */
+@media(min-width:1100px) and (max-height:760px){
+ .edition32 #fovl #fmd .in{padding-block:34px 30px}
+ .edition32 #fovl #fmd .in .x{top:34px}
+ .edition32 #fovl #fmd .in #f_h3{margin-bottom:26px}
+ .edition32 #fovl #fmd #ptfForm>.fr{row-gap:30px}
+}

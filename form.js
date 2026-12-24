@@ -108,9 +108,12 @@
     fields.page = location.pathname;
     sending = true; busy(true);
     function done(filesFailed) {
+      var md = $('fmd'), h0 = md.offsetHeight;
       $('f_main').style.display = 'none';
       var fe = $('f_files_err'); if (fe) fe.style.display = filesFailed === true ? 'block' : 'none';
       var dn = $('f_done'); dn.style.display = 'block'; dn.focus(); sending = false; busy(false);
+      // I.111: the window changes its height softly when the thank-you text replaces the form.
+      if (md.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) md.animate([{ height: h0 + 'px' }, { height: md.offsetHeight + 'px' }], { duration: 520, easing: 'cubic-bezier(.33,0,.15,1)' });
     }
     function sendFail() {
       sending = false; busy(false);
