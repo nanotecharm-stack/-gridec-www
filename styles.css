@@ -4660,3 +4660,30 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
    Now the block above reaches it at 78% of its height, so the space on both sides of the line is one colour. */
 .edition32 #main #monitoring.monitor{background:var(--paper40)}
 .edition32.lookI4 .studio #studies{background:linear-gradient(#f2eee9,var(--paper40) 78%)}
+
+/* I.110: permanent monitoring, "Metering points". The description opens and closes softly, with the same curve as the
+   lists below (disclosures.css). One row closes while the other opens, so the rows glide instead of jumping.
+   The rest state looks as before. Without support for animated grid rows the change is instant, as it was. */
+.edition32.inner5 .point27{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 0fr}
+.edition32.inner5 .point27:has(input:checked){grid-template-rows:auto 1fr}
+.edition32.inner5 .point27 .info27{min-height:0;overflow:hidden;visibility:hidden}
+.edition32.inner5 .point27 input:checked~.info27{visibility:visible}
+/* The text keeps its own layer, so the letters look the same in motion and at rest. */
+.edition32.inner5 .point27 .info27 p{display:grid;grid-template-columns:minmax(0,1fr);opacity:0;will-change:opacity}
+.edition32.inner5 .point27 input:checked~.info27 p{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .edition32.inner5 .point27{transition:grid-template-rows 480ms cubic-bezier(.33,0,.15,1)}
+ .edition32.inner5 .point27 .info27{transition:visibility 0s 480ms}
+ .edition32.inner5 .point27 input:checked~.info27{transition:visibility 0s}
+ .edition32.inner5 .point27 .info27 p{transform:translateY(-6px);transition:opacity 220ms cubic-bezier(.4,0,.6,1),transform 480ms cubic-bezier(.33,0,.15,1)}
+ .edition32.inner5 .point27 input:checked~.info27 p{transform:none;transition:opacity 340ms cubic-bezier(.25,.1,.25,1) 100ms,transform 480ms cubic-bezier(.33,0,.15,1)}
+ .edition32.inner5 .point27 label{transition:color 240ms ease}
+ .edition32.inner5 .point27 label:after{transition:background-color 240ms ease,border-color 240ms ease,box-shadow 240ms ease}
+ .edition32.inner5 .pin27:after{transition:background-color 240ms ease,border-color 240ms ease,box-shadow 320ms cubic-bezier(.33,0,.15,1)}
+}
+/* Every description takes the height of the longest one (the other two texts lie invisible in the same cell).
+   So the list keeps one height, and the picture and the page below do not move. */
+.edition32.inner5 .point27 .info27 p>span,.edition32.inner5 .point27 .info27 p::before,.edition32.inner5 .point27 .info27 p::after{grid-area:1/1}
+.edition32.inner5 .point27 .info27 p::before,.edition32.inner5 .point27 .info27 p::after{visibility:hidden;pointer-events:none;user-select:none}
+.edition32.inner5 .point27 .info27 p::before{content:attr(data-size0);content:attr(data-size0) / ""}
+.edition32.inner5 .point27 .info27 p::after{content:attr(data-size1);content:attr(data-size1) / ""}
