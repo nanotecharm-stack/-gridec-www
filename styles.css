@@ -4750,3 +4750,217 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
  .edition32 #fovl #fmd .in #f_h3{margin-bottom:26px}
  .edition32 #fovl #fmd #ptfForm>.fr{row-gap:30px}
 }
+
+/* I.114 · engineering look, the whole site HY and EN. Approved by the owner 2026-12-25.
+   White sheet, cool grey plates, hairlines. Green acts, copper only marks a measured value.
+   The wrapper :is(html,#_#_#_) only raises specificity, so this file wins over the older editions.
+   To go back: take edition114.css out of the list in src/build.mjs and restore the drawing463 line in src/templates.mjs. */
+:root{
+  --paper:#fff; --plate:#f0f3f3; --rule:#d3dad9; --rule-strong:#8f9d99;
+  --ink-b:#13201c; --body:#46544f; --green:#0d5642; --green-d:#083c2e; --signal:#b4531d;
+  --gut:max(clamp(20px,3.4vw,56px),calc((100vw - 1480px)/2)); --bay:clamp(60px,6.4vw,112px);
+}
+:is(html,#_#_#_){
+  body{background:var(--paper)}
+  ::selection{background:var(--green);color:#fff}
+  main{background:var(--paper)}
+  main :is(h1,h2){background:none;-webkit-text-fill-color:currentColor;color:var(--ink-b);letter-spacing:-.018em;line-height:1.16;text-wrap:balance;overflow-wrap:normal}
+  main h2{font-size:clamp(26px,2.5vw,42px);max-width:none}
+  :is(.shell,.wrap,.header-row,.inviteInner32){width:auto;max-width:none;margin-inline:var(--gut);padding-inline:0}
+  main :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+  /* ── Header ── */
+  .site-header{position:sticky;top:0;z-index:60;background:var(--paper);border:0;border-bottom:1px solid var(--rule);color:var(--ink-b)}
+  .site-header::before{display:none}
+  .site-header .header-row{min-height:72px}
+  .site-header :is(.nav a,.lang){color:var(--ink-b)}
+  .site-header .nav a::after{background:var(--green)}
+  .site-header .hd-contact{background:var(--green);border:1px solid var(--green);color:#fff;border-radius:2px}
+
+  /* ── Buttons: one shape, one green ── */
+  .studio .intro .key,.studio section .more,.invitation32 button.write35.open-form,.inner5 main button.write35,.inner5 main .related22.plate36 .wrap a.btn{
+    border-radius:2px;min-height:50px;padding-inline:24px;gap:16px;background:var(--green);border:1px solid var(--green);color:#fff;transition:background-color .15s,border-color .15s}
+  :is(.site-header .hd-contact,.studio .intro .key,.studio section .more,.invitation32 button.write35.open-form,.inner5 main button.write35,.inner5 main .related22.plate36 .wrap a.btn)::before{background:var(--green-d)}
+  :is(.site-header .hd-contact,.studio .intro .key,.studio section .more,.invitation32 button.write35.open-form,.inner5 main button.write35,.inner5 main .related22.plate36 .wrap a.btn):hover{background:var(--green-d);border-color:var(--green-d);color:#fff}
+
+  main .w92{align-items:center}
+  .opening .intro p:lang(hy){font-weight:400}
+
+  /* ── Opening: text on the sheet, the winding as a clean plate ── */
+  .opening{background:var(--paper);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;min-height:clamp(440px,43vw,680px);border-bottom:1px solid var(--rule)}
+  .opening .copper{position:static;grid-area:2/1;display:block;min-height:0;padding:0;background:none}
+  .opening .copper::before,.opening .copper::after{display:none}
+  .opening .copper picture{position:absolute;inset:0 0 0 50%;overflow:hidden}
+  .opening .copper picture img{width:100%;height:100%;object-fit:cover;object-position:46% 50%;filter:saturate(.5) brightness(1.22)}
+  .opening .copper .shell{margin:0 clamp(28px,4vw,72px) 0 var(--gut)}
+  .opening h1{color:var(--ink-b);font-size:clamp(30px,3.15vw,54px);max-width:none;margin:0}
+  .opening .intro{grid-area:3/1;margin:0 clamp(28px,4vw,72px) 0 var(--gut);padding:clamp(20px,1.8vw,30px) 0 0;border:0;display:grid;justify-items:start;gap:clamp(24px,2.2vw,36px)}
+  .opening .intro p{color:var(--body);max-width:36em;margin:0}
+
+  /* ── Study: measured voltage with a graticule ── */
+  .studio #studies{background:var(--paper);margin:0;padding:var(--bay) var(--gut);width:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);row-gap:clamp(28px,2.6vw,44px)}
+  #studies .chapter{display:block;margin:0}
+  .studio .shortcut{color:var(--green);border-color:var(--green);margin-top:14px}
+  .studio .shortcut::before{color:var(--green);background-color:var(--green)}
+  #studies .drawing463{align-self:start;margin:0;height:auto;contain:none;container-type:normal;background:var(--plate);border:1px solid var(--rule);padding:clamp(14px,1.6vw,28px)}
+  #studies .drawing463 svg{display:block;width:100%;height:auto;overflow:visible}
+  .drawing463 text{font-family:inherit;font-size:17px;font-variant-numeric:tabular-nums}
+  #studies .jobs{border-top:1px solid var(--rule-strong)}
+  #studies .job{padding:clamp(20px,1.8vw,30px) 56px clamp(20px,1.8vw,30px) 0;border:0;border-bottom:1px solid var(--rule);transition:none}
+  #studies .job::before{display:none}
+  #studies .job h3{color:var(--ink-b);font-size:clamp(19px,1.45vw,24px);line-height:1.3;letter-spacing:-.008em}
+  #studies .job p{color:var(--body);max-width:36em;margin-top:.5em}
+  #studies .job::after{right:8px;width:10px;height:10px;border-color:var(--green)}
+  @media(hover:hover){#studies .job:hover h3{color:var(--green)} #studies .job:hover::after{right:3px}}
+
+  /* ── Monitoring: the meter on a neutral plate ── */
+  #monitoring.monitor{background:var(--plate);padding:0;position:relative;isolation:isolate;overflow:hidden;border-block:1px solid var(--rule)}
+  #monitoring.monitor::before{inset:0;left:0;right:0;width:auto;height:auto;z-index:-1;opacity:1;border:0;background:url(/img/meter38.webp) 100% 50%/auto 100% no-repeat;filter:grayscale(1) brightness(1.12) contrast(1.04);mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,#0000 38%,#000 58%);mask:linear-gradient(90deg,#0000 38%,#000 58%)}
+  #monitoring.monitor::after{display:none}
+  #monitoring .shell{min-height:clamp(380px,32vw,540px);display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+  #monitoring .note{display:block;width:min(44%,600px);padding-block:clamp(48px,5vw,88px);margin:0}
+  #monitoring.monitor .note p{color:var(--body);max-width:34em;margin-top:18px}
+  .studio #monitoring .more{margin-top:28px}
+
+  /* ── Industries: a complete dial ── */
+  .studio .alloy{background:var(--paper)}
+  .studio .alloy::before{display:none}
+  .alloy .fields{padding:var(--bay) 0}
+  .alloy .chapter{display:block;margin:0 0 clamp(28px,2.6vw,44px);text-align:left}
+  .alloy .chapter h2{text-align:left}
+  .alloy .atlas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:center}
+  .alloy .rim{width:min(100%,540px);margin:0 auto;background:none;box-shadow:none;aspect-ratio:1}
+  .alloy .rim::before{display:none}
+  .alloy .rim .plate{inset:0;background:var(--plate)}
+  .alloy .rim .plate img{filter:saturate(.7)}
+  .alloy .plate::after{box-shadow:inset 0 0 0 1px #13201c26}
+  .alloy .scale34{color:var(--ink-b)}
+  .alloy .scale34 .index34{stroke:var(--signal);stroke-width:4}
+  .alloy .places{border-top:1px solid var(--rule-strong)}
+  .alloy .places .sector03-row{grid-template-columns:32px minmax(0,1fr) 22px;gap:20px;margin:0;padding:clamp(15px,1.25vw,22px) 0;border:0;border-bottom:1px solid var(--rule);min-height:0;align-items:center}
+  .alloy .places h3{font-size:clamp(18px,1.35vw,22px);line-height:1.3;letter-spacing:-.006em;color:var(--ink-b)}
+  .alloy .places p{color:var(--body);margin-top:.25em}
+  .alloy .places .sector44{width:32px;height:32px}
+  .alloy .places .sector03-row.is-on h3{color:var(--green)}
+  .alloy .places .sector03-row>*,.alloy .places .sector03-row.is-on>*{transform:none}
+
+  /* ── Cooperation: the gauge ── */
+  .studio .join{background:var(--plate);overflow:hidden;border-top:1px solid var(--rule)}
+  .join .shell{padding:var(--bay) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);min-height:0;align-items:center}
+  .join .shell>div{position:relative;z-index:2}
+  .join .chapter{display:block;margin:0 0 clamp(24px,2.2vw,36px)}
+  .join img{mix-blend-mode:multiply;filter:saturate(.5) brightness(1.07) contrast(1.05);width:58%;height:100%;left:auto;right:0;-webkit-mask:linear-gradient(90deg,#0000,#000 14%);mask:linear-gradient(90deg,#0000,#000 14%)}
+  .join .people{border-top:1px solid var(--rule-strong)}
+  .join .people a{padding:17px 0;border:0;border-bottom:1px solid var(--rule);font-size:clamp(16px,1.15vw,19px);line-height:1.4;color:var(--ink-b)}
+  .join .people a:hover{color:var(--green)}
+
+  /* ── Contact ── */
+  #contact.invitation32{background:var(--paper);border-top:1px solid var(--rule)}
+  .invitation32 .inviteInner32{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;padding:clamp(48px,4.6vw,80px) 0}
+  #contact.invitation32 h2{color:var(--ink-b);font-size:clamp(26px,2.5vw,42px);line-height:1.16;letter-spacing:-.018em;margin:0}
+
+  #fovl #fmd{background:var(--paper)}
+  #fovl #ptfSubmit{border-radius:2px;background:var(--green)} #fovl #ptfSubmit:hover{background:var(--green-d)}
+
+  /* ── Footer ── */
+  .footrev,.footrev .site-footer{background:#0c1f19}
+  .site-footer .fgrid{border:0;padding-top:clamp(44px,4vw,72px)}
+  .site-footer .fbot{border-color:#ffffff2b}
+
+  /* ══ Inner pages ══ */
+  .inner5 main :is(h3,dt,strong){color:var(--ink-b)}
+  .inner5 main .wrap,.inner5 main :is(.sheet30,.plantGrid27){width:auto;max-width:none;margin-inline:var(--gut);padding-inline:0}
+
+  /* Opening: text left, the object right, hard edge between them */
+  main :is(.mast28,.metal29){position:relative;isolation:isolate;overflow:hidden;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:clamp(420px,36vw,600px);margin:0;padding:0;border-bottom:1px solid var(--rule)}
+  main :is(.mast28 .art7,.metal29 .rotors29){position:absolute;inset:0 0 0 50%;z-index:0;width:auto;height:auto;max-width:none;max-height:none;min-height:0;aspect-ratio:auto;margin:0;transform:none;-webkit-mask:none;mask:none;background:var(--plate);overflow:hidden}
+  main :is(.mast28 .art7,.metal29 .rotors29) picture{position:absolute;inset:0;width:auto;height:auto;margin:0;transform:none}
+  main :is(.mast28 .art7,.metal29 .rotors29) img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:var(--op,50% 50%);transform:none;-webkit-mask:none;mask:none;filter:var(--tone,saturate(.8));mix-blend-mode:normal}
+  main :is(.mast28 .art7,.metal29 .rotors29)::before,main :is(.mast28 .art7,.metal29 .rotors29)::after,main :is(.mast28,.metal29)::before,main :is(.mast28,.metal29)::after{display:none}
+  main .mast28-monitor{--op:96% 50%;--tone:grayscale(1) brightness(1.06)}
+  main .mast28-strand{--op:62% 50%}
+  main .metal29{--op:50% 100%}
+  main :is(.mast28,.metal29) .text7{position:static;grid-column:1;width:auto;max-width:none;margin:0;padding:clamp(48px,5vw,88px) clamp(28px,4vw,72px) clamp(48px,5vw,88px) var(--gut);text-align:left;display:block;transform:none}
+  main :is(.mast28,.metal29) .text7 h1{color:var(--ink-b);font-size:clamp(28px,3vw,52px);line-height:1.16;letter-spacing:-.018em;max-width:none;margin:0;text-align:left}
+  main :is(.mast28,.metal29) .text7 p{color:var(--body);max-width:36em;width:auto;text-align:left;margin:clamp(18px,1.7vw,28px) 0 0;padding:0}
+
+  /* Solutions index */
+  main .directory7{background:var(--paper);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,88px);min-height:0;margin:0;padding:var(--bay) var(--gut);align-items:start;width:auto;max-width:none}
+  main .directory7 .title7{width:auto;margin:0;padding:0}
+  main .directory7 h1{color:var(--ink-b);font-size:clamp(30px,3.15vw,54px);line-height:1.16;letter-spacing:-.018em;margin:0}
+  main .directory7 .v4-choose{width:auto;margin:0;padding:0;background:none}
+  main .directory7 .v4-choose .wrap{margin:0;display:block;border-top:1px solid var(--rule-strong)}
+  main .directory7 .v4-opt{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 24px;gap:clamp(18px,1.8vw,30px);align-items:center;margin:0;padding:clamp(22px,1.9vw,32px) 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--green)}
+  main .directory7 .v4-opt::before{display:none}
+  main .directory7 .v4-opt h2{color:var(--ink-b);font-size:clamp(18px,1.5vw,25px);line-height:1.32;letter-spacing:-.008em;margin:0}
+  main .directory7 .v4-opt svg{color:inherit;stroke:currentColor}
+  main .directory7 .v4-opt:hover h2{color:var(--green)}
+
+  /* Sections */
+  .inner5 main :is(.plant27,.v4-study-sec,.reading30,.install23,.spread37,.proof22,.cases30){background:var(--paper);margin:0;padding:var(--bay) 0}
+  .inner5 main :is(.history27,.spread37.office37){background:var(--plate);margin:0;padding:var(--bay) 0;border-top:1px solid var(--rule)}
+  .inner5 main :is(.proof22,.cases30){border-top:1px solid var(--rule)}
+  .inner5 main :is(.v4-box,.signature22,.history27,.intro30,.machine30,.finding16,.out30,.point27,.answers22,.cases30,.pair37,.copy37) :is(p,dd,li span,figcaption){color:var(--body)}
+  .inner5 main :is(.history27 .wrap,.proof22 .wrap,.cases30 .sheet30,.pair37 .wrap){border-top:0;padding-top:0}
+  .inner5 main :is(.history27 .wrap,.proof22 .wrap,.cases30 .sheet30,.pair37 .wrap)::before{display:none}
+  .inner5 main:lang(hy) :is(p,dd,li span){font-weight:400}
+  .inner5 main :is(.answers22 summary,.point27 label){font-size:clamp(17px,1.3vw,21px);line-height:1.35}
+  .inner5 main .answers22{border-top:1px solid var(--rule-strong)}
+  .inner5 main .answers22 details{border-color:var(--rule)}
+  .inner5 main :is(.pair37 summary,.copy37 a.link37,.cases30 summary){border-radius:2px;min-height:48px;border:1px solid var(--green);background:transparent;color:var(--green)}
+  .inner5 main :is(.pair37 summary,.copy37 a.link37,.cases30 summary):hover{background:var(--green);color:#fff}
+  .inner5 main :is(.plantGrid27,.history27 .wrap,.proof22 .wrap,.cases30 .sheet30){padding-block:0}
+  .inner5 .plantMap27 img{mix-blend-mode:multiply;filter:saturate(.8) brightness(1.06)}
+
+  /* Bridge to the next service */
+  .inner5 main .related22.plate36{position:relative;isolation:isolate;overflow:hidden;background:var(--plate);border-top:1px solid var(--rule);min-height:clamp(340px,29vw,480px);margin:0;padding:clamp(48px,5vw,88px) 0;display:grid;align-items:center}
+  .inner5 main .related22.plate36::before{content:"";display:block;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:-1;background:var(--photo36) 100% 50%/auto 100% no-repeat;filter:grayscale(1) brightness(1.1) contrast(1.05);mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,#0000 38%,#000 58%);mask:linear-gradient(90deg,#0000 38%,#000 58%)}
+  .inner5 main .related22.plate36.plan36::before{inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:2;background:url(/img/monitor51.svg) 100% 50%/auto 100% no-repeat,url(/img/paper51.webp) 100% 50%/auto 100% no-repeat;background-blend-mode:multiply;filter:saturate(.45) brightness(1.06);-webkit-mask:linear-gradient(90deg,#0000,#000 20%);mask:linear-gradient(90deg,#0000,#000 20%)}
+  .inner5 main .related22.plate36::after{display:none}
+  .inner5 main .related22.plate36 .wrap{display:block}
+  .inner5 main .related22.plate36 .wrap>div{width:min(38%,560px)}
+  .inner5 main .related22.plate36 h2{color:var(--ink-b);margin:0}
+  .inner5 main .related22.plate36 p{color:var(--body);max-width:34em;margin:18px 0 0}
+  .inner5 main .related22.plate36 .wrap a.btn{margin-top:28px}
+
+  /* Cooperation and Company */
+  .inner5 main .partners37{background:var(--paper);padding:0;margin:0}
+  .inner5 main .pair37{background:var(--paper);border:0;border-bottom:1px solid var(--rule);margin:0;padding:clamp(44px,4.2vw,72px) 0}
+  .inner5 main .pair37::before,.inner5 main .pair37::after{display:none}
+  .inner5 main :is(.pair37,.copy37) h2{font-size:clamp(22px,2vw,34px)}
+
+  /* ── Tablet and phone ── */
+  @media(max-width:900px){
+    .site-header .header-row{min-height:64px}
+    main h2,#contact.invitation32 h2{font-size:clamp(23px,6.4vw,36px)}
+    .opening{display:block;min-height:0;padding-bottom:62vw}
+    .opening .copper{display:block;padding:44px 0 0}
+    .opening .copper picture{inset:auto 0 0;height:62vw}
+    .opening .copper .shell,.opening .intro{margin-inline:var(--gut)}
+    .opening .intro{padding:20px 0 40px}
+    .opening h1,main .directory7 h1{font-size:clamp(28px,8vw,48px)}
+    .studio #studies,.alloy .atlas,.join .shell,main .directory7{grid-template-columns:minmax(0,1fr)}
+    main .directory7{row-gap:32px}
+    #studies>.chapter{grid-area:1/1} #studies>.drawing463{grid-area:2/1} #studies>.jobs{grid-area:3/1}
+    #studies>:is(.chapter,.jobs){width:auto;margin:0;padding:0} #studies>.drawing463{width:auto}
+    .drawing463 text{font-size:23px}
+    #monitoring .note{width:auto;padding:48px 0 70vw}
+    #monitoring.monitor::before{inset:auto 0 0;height:62vw;-webkit-mask:none;mask:none}
+    .alloy .places .sector03-row{grid-template-columns:60px minmax(0,1fr) 20px;gap:16px}
+    .alloy .places .sector03-row>img{width:60px;height:60px;border:0;border-radius:2px;box-shadow:none;filter:saturate(.7)}
+    .join .shell{padding-bottom:66vw}
+    .join img{width:100%;height:60vw;top:auto;bottom:0;-webkit-mask:none;mask:none}
+    .invitation32 .inviteInner32{grid-template-columns:minmax(0,1fr)}
+    .invitation32 button.write35.open-form{justify-self:start}
+    main :is(.mast28,.metal29){display:block;min-height:0;padding-bottom:66vw}
+    main :is(.mast28 .art7,.metal29 .rotors29){inset:auto 0 0;height:66vw}
+    main :is(.mast28,.metal29) .text7{padding:44px var(--gut) 40px}
+    main :is(.mast28,.metal29) .text7 h1{font-size:clamp(25px,7.4vw,46px)}
+    .inner5 main .related22.plate36{padding:48px 0 70vw;min-height:0}
+    .inner5 main .related22.plate36::before{inset:auto 0 0;height:62vw;-webkit-mask:none;mask:none}
+    .inner5 main .related22.plate36.plan36{padding-bottom:58vw}
+    .inner5 main .related22.plate36.plan36::before{inset:auto 0 0;width:100%;height:50vw;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
+    .inner5 main .related22.plate36 .wrap>div{width:auto}
+  }
+  @media(max-width:389px){.site-header .header-row{gap:4px}.site-header .logo svg{width:104px}.site-header .logo{width:104px;min-width:0}}
+}
