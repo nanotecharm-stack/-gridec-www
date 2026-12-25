@@ -4999,3 +4999,6 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
     .inner5 main .related22.plate36.plan36{padding-bottom:56vw}
   }
 }
+
+/* I.116 · monitoring page: the label over the dashed line takes the colour of the grey plate, not the old beige paper. */
+:is(html,#_#_#_) main .log36 .track36:nth-child(2) span{background:var(--plate);box-shadow:0 0 0 4px var(--plate)}
