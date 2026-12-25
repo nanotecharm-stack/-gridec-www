@@ -5002,3 +5002,40 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
 
 /* I.116 · monitoring page: the label over the dashed line takes the colour of the grey plate, not the old beige paper. */
 :is(html,#_#_#_) main .log36 .track36:nth-child(2) span{background:var(--plate);box-shadow:0 0 0 4px var(--plate)}
+
+/* I.117 · Armenian letters look the same size as English ones in the same place. Words and fonts stay the same.
+   1) Mardoto small letters are .535 of the font size, Overused Grotesk ones are .5: .5/.535 = 93.5%.
+   2) Armenian text takes the same font sizes as English text.
+   To go back: take edition117.css out of the list in src/build.mjs. */
+@font-face { font-family: 'Mardoto'; font-weight: 400; font-display: swap; unicode-range: U+0020-007E, U+00A0-00BF, U+00D7, U+00F7, U+0531-058F, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2074, U+20AC, U+2212; src: url(/fonts/mardoto-400-core.woff2) format('woff2'); size-adjust: 93.5% }
+@font-face { font-family: 'Mardoto'; font-weight: 400; font-display: swap; unicode-range: U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC; src: url(/fonts/mardoto-400-ext.woff2) format('woff2'); size-adjust: 93.5% }
+@font-face { font-family: 'Mardoto'; font-weight: 500; font-display: swap; unicode-range: U+0020-007E, U+00A0-00BF, U+00D7, U+00F7, U+0531-058F, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2074, U+20AC, U+2212; src: url(/fonts/mardoto-500-core.woff2) format('woff2'); size-adjust: 93.5% }
+@font-face { font-family: 'Mardoto'; font-weight: 500; font-display: swap; unicode-range: U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC; src: url(/fonts/mardoto-500-ext.woff2) format('woff2'); size-adjust: 93.5% }
+@font-face { font-family: 'Mardoto'; font-weight: 600 700; font-display: swap; unicode-range: U+0020-007E, U+00A0-00BF, U+00D7, U+00F7, U+0531-058F, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2074, U+20AC, U+2212; src: url(/fonts/mardoto-700-core.woff2) format('woff2'); size-adjust: 93.5% }
+@font-face { font-family: 'Mardoto'; font-weight: 600 700; font-display: swap; unicode-range: U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC; src: url(/fonts/mardoto-700-ext.woff2) format('woff2'); size-adjust: 93.5% }
+@font-face { font-family: Mardoto; src: url("/fonts/mardoto-300.woff2") format("woff2"); font-style: normal; font-weight: 300; font-display: swap; size-adjust: 93.5% }
+:is(html,#_#_#_):lang(hy) body.edition32{
+  --body32:clamp(1rem,.835rem + .34vw,1.28rem);
+  --lead32:clamp(1rem,.725rem + .43vw,1.32rem);
+  --sub38:clamp(18px,1rem + .36vw,24px);
+  --small38:clamp(14px,.78rem + .18vw,17px);
+  --action49:clamp(15px,1vw,18px);
+}
+:is(html,#_#_#_){
+  main :is(p,dd,li span,li strong,.track36 span):lang(hy){font-size:var(--body32);line-height:1.55}
+  main :is(.mast28,.metal29) .text7 p:lang(hy){font-size:var(--lead32)}
+  main .opening .intro p:lang(hy){font-size:clamp(17px,1.33vw,23px)}
+  main figure figcaption:lang(hy){font-size:var(--small38)}
+  main :is(.v4-result h3,.c7-head h3,.out30 h3,.cases30 dt):lang(hy){font-size:var(--sub38)}
+  .site-header .nav a:lang(hy){font-size:clamp(16px,1.12vw,18px)}
+  .site-header .mobile-menu nav a:lang(hy){font-size:17px}
+  .site-footer .fgrid :is(.fbrand p:not(.freg),.fcon li,.flist a):lang(hy){font-size:15px;line-height:1.55}
+  main .track36 span:lang(hy){font-size:clamp(16px,1.15vw,21px)}
+  main .mast28.mast28-draft .text7 p:lang(hy){font-size:clamp(16px,1.17vw,var(--lead32))}
+  main .reading30 figure figcaption:lang(hy){font-size:clamp(14px,1.04vw,18px)}
+  #fovl #fmd #ptfForm :is(label,.gl,#ptfTypes button):lang(hy){font-size:16px}
+  #fovl #fmd .done b:lang(hy){font-size:21px}
+  #povl #pmd .in h3:lang(hy){font-size:clamp(28px,2.47vw,40px)}
+  #povl #pmd .lede:lang(hy){font-size:16px}
+  @media(min-width:768px){#fovl #fmd .in #f_h3:lang(hy){font-size:36px}}
+}
