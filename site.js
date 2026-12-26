@@ -340,3 +340,116 @@
     if (menu) menu.addEventListener('toggle', () => { if (!menu.open) update(false); });
   }
 })();
+
+// I.118: depth and small responses (styles: src/edition118.css). The page is complete without this block.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  // Lists: one sheet lies under the row that the mouse or the keyboard is on.
+  [['#studies .jobs', '.job'], ['.alloy .places', '.sector03-row'], ['.join .people', 'a'], ['.directory7 .v4-choose .wrap', '.v4-opt'], ['main .answers22', 'summary']].forEach(([box, row]) => $$(box).forEach((el) => {
+    el.classList.add('deck118');
+    let on = null;
+    const to = (r) => {
+      if (r === on) return;
+      el.classList.toggle('glide', !!on && !!r);
+      on = r;
+      if (r) {
+        const a = el.getBoundingClientRect(), b = r.getBoundingClientRect();
+        el.style.setProperty('--y', (b.top - a.top - el.clientTop).toFixed(1) + 'px');
+        el.style.setProperty('--h', b.height.toFixed(1) + 'px');
+      }
+      // the hairlines above and below the row go away: the sheet has its own edge
+      const item = r && [...el.children].find((c) => c.contains(r));
+      [...el.children].forEach((c) => c.classList.toggle('lit118', !!item && (c === item || c === item.previousElementSibling)));
+      el.classList.toggle('up', !!r);
+      if (!r) el.classList.remove('down');
+    };
+    const find = (t) => { const r = t.closest(row); return r && el.contains(r) ? r : null; };
+    // the hairline between two rows belongs to the row before: no flicker there
+    el.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const r = find(e.target); if (r) to(r); else if (e.target !== el) to(null); } });
+    el.addEventListener('pointerleave', () => to(null));
+    el.addEventListener('focusin', (e) => { const r = find(e.target); if (r && r.matches(':focus-visible')) to(r); });
+    el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget) && !el.matches(':hover')) to(null); });
+    el.addEventListener('pointerdown', () => el.classList.add('down'));
+    ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => el.classList.remove('down')));
+    addEventListener('resize', () => to(null));
+  }));
+
+  // A probe follows the finger or the mouse over a drawing: move(x from 0 to 1).
+  const probe = (el, area, move) => {
+    const at = (e) => { const r = area.getBoundingClientRect(); move(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))); el.classList.add('on118'); };
+    const off = () => { el.classList.remove('on118'); move(null); };
+    el.addEventListener('pointermove', at);
+    el.addEventListener('pointerdown', at);
+    ['pointerleave', 'pointercancel'].forEach((n) => el.addEventListener(n, off));
+  };
+
+  // Home: the voltage trace. Same signal as src/dip114.mjs: 50 Hz, 230 V and 138 V are RMS, the probe shows the value at that moment.
+  $$('#studies .drawing463').forEach((el) => {
+    const svg = el.querySelector('svg');
+    if (!svg) return;
+    const curves = [...svg.querySelectorAll('path[stroke-width]')];
+    curves.forEach((p, i) => p.classList.add('trace118', ...(i ? ['mid118'] : [])));
+    const make = (n, a, to) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); to.append(e); return e; };
+    const g = make('g', { class: 'probe118' }, svg);
+    const line = make('path', { d: 'M0 40V200', stroke: '#13201c' }, g);
+    const dot = make('circle', { r: 5.5, fill: '#fff', 'stroke-width': 2.4 }, g);
+    const tag = make('g', {}, g);
+    const back = make('rect', { rx: 2, fill: '#13201c' }, tag);
+    const text = make('text', { fill: '#fff' }, tag);
+    probe(el, svg, (k) => {
+      if (k === null) return;
+      const x = k * 640, dip = x >= 640 / 3 && x <= 1280 / 3, s = Math.sin(x / 320 * 3 * 2 * Math.PI);
+      const y = 120 - (dip ? 36 : 60) * s, u = Math.round((dip ? 138 : 230) * Math.SQRT2 * s) || 0;
+      line.setAttribute('transform', `translate(${x} 0)`);
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('stroke', dip ? '#b4531d' : '#0d5642');
+      text.textContent = `${String(u).replace('-', '−')} V · ${Math.round(k * 120)} ms`;
+      const f = parseFloat(getComputedStyle(text).fontSize) || 17, w = f * 7.4, h = f * 1.7;
+      const left = x + 14 + w > 640 ? x - 14 - w : x + 14, up = Math.min(200 - h, Math.max(40, y - h / 2));
+      back.setAttribute('width', w); back.setAttribute('height', h);
+      text.setAttribute('x', w / 2); text.setAttribute('y', h * .68); text.setAttribute('text-anchor', 'middle');
+      tag.setAttribute('transform', `translate(${left} ${up})`);
+    });
+  });
+
+  // Monitoring: one time line through both records, 08:00 to 12:00.
+  $$('.log36 > div').forEach((el) => {
+    const area = el.querySelector('.track36 > div'), bars = [...el.querySelectorAll('.track36 i')];
+    if (!area) return;
+    bars.forEach((b, i) => b.style.setProperty('--i', i));
+    const p = document.createElement('div'), t = document.createElement('span');
+    p.className = 'probe118'; p.setAttribute('aria-hidden', 'true'); p.append(t); el.append(p);
+    probe(el, area, (k) => {
+      if (k === null) { bars.forEach((b) => b.classList.remove('hit118')); return; }
+      const m = Math.round(480 + k * 240), w = area.clientWidth, half = 30;
+      p.style.transform = `translateX(${(k * w).toFixed(1)}px)`;
+      t.style.left = Math.max(half - k * w, Math.min(0, w - half - k * w)).toFixed(1) + 'px';
+      t.textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      bars.forEach((b) => { const l = parseFloat(b.style.left) / 100, r = l + parseFloat(b.style.width) / 100; b.classList.toggle('hit118', k >= l && k <= r); });
+    });
+  });
+
+  if (still) return;
+
+  // Sectors: the photo lies a little deeper than the ring.
+  const rim = document.querySelector('.alloy .rim');
+  if (rim) {
+    const set = (x, y, s) => { rim.style.setProperty('--mx', x + 'px'); rim.style.setProperty('--my', y + 'px'); rim.style.setProperty('--ms', s); };
+    rim.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = rim.getBoundingClientRect(); set(((.5 - (e.clientX - r.left) / r.width) * 14).toFixed(1), ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(1), 1.045); });
+    rim.addEventListener('pointerleave', () => set(0, 0, 1));
+  }
+
+  // Metering points: the chosen point answers with one ring.
+  $$('.point27 input').forEach((n) => n.addEventListener('change', () => {
+    const pin = document.querySelector('.pin27[for="' + n.id + '"]');
+    if (!pin) return;
+    pin.classList.remove('ping118'); void pin.offsetWidth; pin.classList.add('ping118');
+  }));
+
+  // Charts below the first screen draw themselves once.
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('go118'); e.target.classList.remove('wait118'); } }), { threshold: .3 });
+    $$('#studies .drawing463,.v4-graph.c7,.log36').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait118'); io.observe(el); } });
+  }
+})();

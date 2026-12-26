@@ -5039,3 +5039,86 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
   #povl #pmd .lede:lang(hy){font-size:16px}
   @media(min-width:768px){#fovl #fmd .in #f_h3:lang(hy){font-size:36px}}
 }
+
+/* I.118 · depth and small responses. Words, fonts, sizes and places stay the same.
+   Light comes from above. A thing you can press stands above the sheet; a screen sits in it.
+   Works together with the last block of public/site.js.
+   To go back: take edition118.css out of the list in src/build.mjs and delete that block. */
+:root{
+  /* no negative spread: a real shadow starts at the edge, is dense there and fades on all sides */
+  --sh-1:0 1px 1px #13201c1a,0 2px 4px #13201c14;
+  --sh-2:0 1px 2px #13201c1a,0 3px 6px #13201c17,0 8px 16px #13201c14;
+  --sh-row:0 0 1px #13201c2e,0 1px 2px #13201c0f,0 3px 6px #13201c0d,0 8px 18px #13201c0d;
+  --out:cubic-bezier(.2,.7,.1,1);
+}
+:is(html,#_#_#_){
+  /* ── Buttons: a key with travel ── */
+  :is(.site-header .hd-contact,.studio .intro .key,.studio section .more,.invitation32 button.write35.open-form,.inner5 main button.write35,.inner5 main .related22.plate36 .wrap a.btn){
+    box-shadow:inset 0 1px 0 #ffffff2e,var(--sh-1);
+    transition:transform .2s var(--out),box-shadow .2s var(--out),background-color .15s,border-color .15s}
+  :is(.site-header .hd-contact,.studio .intro .key,.studio section .more,.invitation32 button.write35.open-form,.inner5 main button.write35,.inner5 main .related22.plate36 .wrap a.btn):active{
+    transform:translateY(1px);box-shadow:inset 0 2px 4px #0000004d,0 0 0 #0000;transition-duration:.06s}
+  .inner5 main :is(.pair37 summary,.copy37 a.link37,.cases30 summary){transition:transform .2s var(--out),box-shadow .2s var(--out),background-color .15s,color .15s}
+  .inner5 main :is(.pair37 summary,.copy37 a.link37,.cases30 summary):active{transform:translateY(1px);box-shadow:none;transition-duration:.06s}
+
+  /* ── Lists: one sheet rises under the row and slides to the next one ── */
+  .deck118{position:relative;isolation:isolate}
+  .deck118::before{content:"";display:block;position:absolute;z-index:-1;top:0;left:-20px;right:-20px;width:auto;height:var(--h,0);margin:0;border:0;border-radius:3px;
+    background:#fff;box-shadow:var(--sh-row);opacity:0;transform:translateY(var(--y,0)) scale(.985);pointer-events:none;transition:opacity .18s,transform .18s var(--out)}
+  .deck118.up::before{opacity:1;transform:translateY(var(--y,0))}
+  .deck118.glide::before{transition:opacity .18s,transform .32s var(--out),height .32s var(--out)}
+  .deck118.up.down::before{transform:translateY(var(--y,0)) scale(.994);box-shadow:0 0 1px #13201c33,0 1px 2px #13201c14;transition-duration:.08s}
+  .deck118>*{transition:border-color .18s}
+  .deck118>.lit118{border-bottom-color:#0000!important}
+  @media(hover:none){.deck118>*{transition:background-color .15s,border-color .18s} .deck118>:active{background-color:#13201c0a}}
+
+  /* ── Screens and dials ── */
+  #studies .drawing463{box-shadow:inset 0 2px 5px #13201c14,inset 0 0 0 4px #ffffff8c;pointer-events:auto;cursor:crosshair;touch-action:pan-y}
+  .log36 .track36>div{box-shadow:inset 0 1px 3px #13201c1f}
+  .alloy .rim .plate{box-shadow:0 1px 2px #13201c1f,0 4px 8px #13201c14,0 14px 30px #13201c1a}
+  .alloy .rim .plate::after{background:linear-gradient(150deg,#ffffff38 0,#ffffff0f 26%,#fff0 42%);box-shadow:inset 0 0 0 1px #13201c33,inset 0 3px 14px #13201c4d}
+  .alloy .rim .sector03-ph img{transform:translate(var(--mx,0),var(--my,0)) scale(var(--ms,1));transition:transform .5s var(--out)}
+
+  /* ── Probe: a reading under the cursor ── */
+  .probe118{opacity:0;transition:opacity .15s;pointer-events:none}
+  .on118>.probe118,.on118>svg>.probe118{opacity:1}
+  .log36>div{cursor:crosshair;touch-action:pan-y}
+  .log36 .probe118{position:absolute;z-index:3;top:0;bottom:0;left:0;width:0;border-left:1px solid var(--ink-b)}
+  .log36 .probe118 span{position:absolute;bottom:-5px;left:0;transform:translateX(-50%);padding:4px 9px;border-radius:2px;background:var(--ink-b);color:#fff;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums;box-shadow:var(--sh-1)}
+  .log36 .track36 i{transform-origin:0 50%;transition:opacity .2s,box-shadow .2s}
+  .log36 .on118 .track36 i:not(.hit118){opacity:.38}
+  .log36 .track36 i.hit118{box-shadow:0 0 0 2px #fff,var(--sh-2)}
+
+  @media(hover:hover){
+    :is(.site-header .hd-contact,.studio .intro .key,.studio section .more,.invitation32 button.write35.open-form,.inner5 main button.write35,.inner5 main .related22.plate36 .wrap a.btn):hover:not(:active){
+      transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff38,var(--sh-2)}
+    .inner5 main :is(.pair37 summary,.copy37 a.link37,.cases30 summary):hover:not(:active){transform:translateY(-2px);box-shadow:var(--sh-2)}
+  }
+
+  @media(prefers-reduced-motion:no-preference){
+    /* The recorder draws a chart once, when it comes into view */
+    .wait118 :is(.trace118,.c7-paper>svg){clip-path:inset(-6px 100% -6px -6px)}
+    .go118 .trace118{animation:pen118 1.2s linear both}
+    .go118 .trace118.mid118{animation-duration:.4s;animation-delay:.4s}
+    .go118 .c7-paper>svg{animation:pen118 1s cubic-bezier(.5,0,.2,1) both}
+    .log36.wait118 .track36 i{transform:scaleX(0)}
+    .log36.go118 .track36 i{animation:bar118 .45s var(--out) both;animation-delay:calc(var(--i,0)*90ms)}
+    /* The chosen metering point answers with one ring */
+    .plantMap27 .pin27.ping118{border-radius:50%;animation:ring118 .8s ease-out}
+    /* Scroll moves the photo a little slower than the sheet in front of it */
+    @supports(animation-timeline:scroll()){
+      :is(#monitoring.monitor,.inner5 main .related22.plate36)::before{transform-origin:100% 60%}
+      .site-header{animation:lift118 linear both;animation-timeline:scroll(root);animation-range:0 90px}
+      main :is(.opening .copper picture img,.mast28 .art7 img,.metal29 .rotors29 img){animation:far118 linear both;animation-timeline:scroll(root);animation-range:0 640px}
+      :is(#monitoring.monitor,.studio .join,.inner5 main .related22.plate36){view-timeline:--pass118 block}
+      :is(#monitoring.monitor::before,.studio .join img,.inner5 main .related22.plate36::before){animation:near118 linear both;animation-timeline:--pass118;animation-range:entry 0% cover 60%}
+    }
+  }
+  @media print{.wait118 :is(.trace118,.c7-paper>svg){clip-path:none!important} .log36.wait118 .track36 i{transform:none!important}}
+}
+@keyframes pen118{from{clip-path:inset(-6px 100% -6px -6px)}to{clip-path:inset(-6px -6px -6px -6px)}}
+@keyframes bar118{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ring118{from{box-shadow:0 0 0 0 #b4531d80}to{box-shadow:0 0 0 22px #b4531d00}}
+@keyframes lift118{to{box-shadow:0 6px 18px #13201c1a}}
+@keyframes far118{to{translate:0 4%;scale:1.08}}
+@keyframes near118{from{scale:1.07}to{scale:1}}
