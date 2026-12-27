@@ -5188,3 +5188,11 @@ html[lang=hy] #archive .log36 .track36:nth-child(2)>span{display:flex;align-item
     .inner5 main .related22.plate36{padding-top:60px}
   }
 }
+
+/* I.126 · The Armenian heading on the home page is 4% smaller, so it looks the same size as the English one (owner, 2026-12-27).
+   Armenian has more tall letters. The sizes are the English sizes x .96; the distance between lines stays the same (1.16 / .96).
+   To go back: take edition126.css out of the list in src/build.mjs. */
+:is(html,#_#_#_){
+  .tpl-home main .opening h1:lang(hy){font-size:clamp(28.8px,3.024vw,51.84px);line-height:1.2083}
+  @media(max-width:900px){.tpl-home main .opening h1:lang(hy){font-size:clamp(26.88px,7.68vw,46.08px)}}
+}
