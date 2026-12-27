@@ -5196,3 +5196,21 @@ html[lang=hy] #archive .log36 .track36:nth-child(2)>span{display:flex;align-item
   .tpl-home main .opening h1:lang(hy){font-size:clamp(28.8px,3.024vw,51.84px);line-height:1.2083}
   @media(max-width:900px){.tpl-home main .opening h1:lang(hy){font-size:clamp(26.88px,7.68vw,46.08px)}}
 }
+
+/* I.127 · Monitoring page: the text section "Energy efficiency" after the plant drawing (text B2.1, owner, 2026-12-27).
+   White, no picture. The columns are the same as in the next section (.history27). All rules apply to .energy127 only.
+   To go back: take edition127.css out of the list in src/build.mjs and energy127() out of src/templates.mjs. */
+:is(html,#_#_#_) body.inner5 main .energy127{background:#fff;padding:0 0 var(--bay)}
+:is(html,#_#_#_) body.inner5 main .energy127{
+  .wrap{display:grid;grid-template-columns:40% 53%;column-gap:7%;align-items:start;border-top:1px solid #c6cbc8;padding:calc(var(--bay)*.55) 0 0}
+  h2{margin:0}
+  p{margin:0;max-width:60ch;font-size:var(--body32);line-height:1.55;color:#2c3a35;text-wrap:pretty}
+  a{display:inline-block;margin-top:14px;padding:10px 0;font-size:clamp(15px,1vw,18px);line-height:1.5;color:#184438;text-decoration:none}
+  a span span,a>span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:currentColor}
+  .last127{white-space:nowrap}
+  .arrow{display:inline-block;width:20px;height:20px;margin-left:10px;vertical-align:-.28em;transition:transform 200ms ease}
+  a:is(:hover,:focus-visible) .arrow{transform:translateX(3px)}
+  @media(max-width:960px){.wrap{display:block;border-top:0;padding-top:0} p{margin-top:16px}}
+  @media(max-width:345px){h2:lang(hy){font-size:21px}}   /* one 21-letter word stays on one line */
+  @media(prefers-reduced-motion:reduce){.arrow{transition:none} a:is(:hover,:focus-visible) .arrow{transform:none}}
+}
