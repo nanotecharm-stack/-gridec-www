@@ -718,12 +718,12 @@ footer .flang::after { content: ""; position: absolute; inset: -3px 0; }
    Licences: /fonts/LICENSES/. Arian AMU is not used. Weight 300 is not used. */
 
 /* ---------- 1. Fonts (D8): core file preloaded (400 only); ext files load only when a page needs those letters ---------- */
-@font-face { font-family: 'Mardoto'; font-weight: 400; font-display: swap; unicode-range: U+0020-007E, U+00A0-00BF, U+00D7, U+00F7, U+0531-058F, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2074, U+20AC, U+2212; src: url(/fonts/mardoto-400-core.woff2) format('woff2'); }
-@font-face { font-family: 'Mardoto'; font-weight: 400; font-display: swap; unicode-range: U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC; src: url(/fonts/mardoto-400-ext.woff2) format('woff2'); }
-@font-face { font-family: 'Mardoto'; font-weight: 500; font-display: swap; unicode-range: U+0020-007E, U+00A0-00BF, U+00D7, U+00F7, U+0531-058F, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2074, U+20AC, U+2212; src: url(/fonts/mardoto-500-core.woff2) format('woff2'); }
-@font-face { font-family: 'Mardoto'; font-weight: 500; font-display: swap; unicode-range: U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC; src: url(/fonts/mardoto-500-ext.woff2) format('woff2'); }
-@font-face { font-family: 'Mardoto'; font-weight: 600 700; font-display: swap; unicode-range: U+0020-007E, U+00A0-00BF, U+00D7, U+00F7, U+0531-058F, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2074, U+20AC, U+2212; src: url(/fonts/mardoto-700-core.woff2) format('woff2'); }
-@font-face { font-family: 'Mardoto'; font-weight: 600 700; font-display: swap; unicode-range: U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC; src: url(/fonts/mardoto-700-ext.woff2) format('woff2'); }
+
+
+
+
+
+
 @font-face { font-family: 'GRIDEC Symbols'; font-weight: 300 400; font-display: swap; unicode-range: U+0394, U+03A9, U+03B1-03B2, U+03B8, U+03BB-03BC, U+03C0, U+03C3, U+03C6, U+2103; src: url(/fonts/noto-sans-greekmath-400.woff2) format('woff2'); }
 @font-face { font-family: 'GRIDEC Symbols'; font-weight: 500 700; font-display: swap; unicode-range: U+0394, U+03A9, U+03B1-03B2, U+03B8, U+03BB-03BC, U+03C0, U+03C3, U+03C6, U+2103; src: url(/fonts/noto-sans-greekmath-500.woff2) format('woff2'); }
 @font-face { font-family: 'GRIDEC Math'; font-display: swap; unicode-range: U+0338, U+2192, U+219B, U+221A, U+221E, U+2248-2249, U+2260, U+2264-2265, U+2270-2271; src: url(/fonts/noto-sans-math-sub.woff2) format('woff2'); }
@@ -3642,13 +3642,7 @@ html[lang=hy] .edition32.inner5 .metal29 .text7 p{font-size:var(--lead32)}
 }
 
 /* Approved HY heading variant B, limited to the three reviewed templates. */
-@font-face {
-  font-family: Mardoto;
-  src: url("/fonts/mardoto-300.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-}
+
 html[lang="hy"] .edition32 #main :is(.copper, .directory7 .title7, .mast28-switchgear) h1 {
   font-weight: 300;
 }
@@ -5127,3 +5121,70 @@ html[lang=en] .edition32.lookI4 #main .studio .fields .places .sector03-row p{fo
    37% is the place of the line on the time axis (archive36 in src/templates.mjs). The height stays one line: a second line on a narrow screen grows upwards into the free space.
    To go back: take edition119.css out of the list in src/build.mjs. */
 html[lang=hy] #archive .log36 .track36:nth-child(2)>span{display:flex;align-items:flex-end;height:1.55em;margin-left:calc(37% + 12px)}
+
+/* I.120 · a little colour. Words, fonts, sizes, places and the logo stay the same.
+   Two quiet surfaces from the palette the site already has: stone and sage. Copper only marks a place.
+   Photographs keep their own colour (GRIDEC_Photographic_Colour_Direction.md).
+   To go back: take edition120.css out of the list in src/build.mjs. */
+:root{--stone120:#f1e9e0;--sage120:#e3ece7;--copper120:#99532e}
+:is(html,#_#_#_){
+  /* ── Surfaces: stone under photographs, sage under measurements and the contact line ── */
+  #studies .drawing463{--plate:var(--sage120);--rule:#c3d2ca}
+  .inner5 main .history27{--plate:var(--sage120);--rule:#c3d2ca}
+  #monitoring.monitor,.studio .join,.inner5 main :is(.related22.plate36,.spread37.office37){--plate:var(--stone120);--rule:#dccfc0}
+  .studio .join{--plate:#f1ede5} /* the paper in the dial photograph, so the photograph has no edge */
+  #contact.invitation32{background:var(--sage120);border-top-color:#c3d2ca}
+  .footrev,.footrev .site-footer{background:#10392f}
+
+  /* ── Photographs in their own colour: no grey filter, no second tint from the surface ── */
+  #monitoring.monitor::before,.inner5 main .related22.plate36:not(.plan36)::before{filter:none;mix-blend-mode:normal}
+  .inner5 main .related22.plate36.plan36::before{filter:brightness(1.03)}
+  main .mast28-monitor{--tone:none}
+  .join img{filter:none;mix-blend-mode:normal}
+  @media(min-width:901px){.join img{-webkit-mask:linear-gradient(90deg,#0000,#000 45%);mask:linear-gradient(90deg,#0000,#000 45%)}}
+
+  /* ── Copper marks: where you are and where you can go ── */
+  .site-header .nav a::after{background:var(--copper120)}
+  :is(.studio .shortcut,.inner5 main :is(.v4-link,.topics30 a))::before{color:var(--copper120);background-color:var(--copper120)}
+}
+
+/* I.121 · more air. Words, fonts, font sizes, colours and the order of the blocks stay the same.
+   One rhythm: small (heading to its text), medium (row to row), large (block to block).
+   To go back: take edition121.css out of the list in src/build.mjs. */
+:root{--bay:clamp(64px,7.4vw,132px);--row121:clamp(26px,2.3vw,40px);--gap121:clamp(44px,5.6vw,108px)}
+:is(html,#_#_#_){
+  /* ── Study: the chart card ends on the last line of the list ── */
+  .studio #studies{column-gap:var(--gap121);row-gap:clamp(36px,3.4vw,58px)}
+  .studio .shortcut{margin-top:22px}
+  #studies .drawing463{padding:clamp(20px,2.6vw,46px)}
+  #studies .job{padding:var(--row121) 40px var(--row121) 0}
+  #studies .job p{margin-top:.75em}
+
+  /* ── Other lists take the same step ── */
+  .alloy .atlas,.join .shell,main .directory7{column-gap:var(--gap121)}
+  .alloy .chapter{margin-bottom:clamp(36px,3.4vw,58px)}
+  .alloy .places .sector03-row{padding-block:clamp(20px,1.7vw,30px)}
+  .alloy .places p{margin-top:.4em}
+  .join .chapter{margin-bottom:clamp(32px,3vw,50px)}
+  .join .people a{padding-block:clamp(20px,1.55vw,27px)}
+  main .directory7 .v4-opt{padding-block:var(--row121)}
+
+  .inner5 main :is(.answers22 summary,.point27 label){padding-block:clamp(20px,1.6vw,28px)}
+
+  /* ── Bands ── */
+  #monitoring.monitor .note p,.inner5 main .related22.plate36 p{margin-top:24px}
+  .studio #monitoring .more,.inner5 main .related22.plate36 .wrap a.btn{margin-top:36px}
+  .invitation32 .inviteInner32{padding-block:clamp(52px,4.8vw,84px)}
+  .inner5 main .pair37{padding-block:clamp(48px,4.8vw,84px)}
+
+  @media(min-width:901px){
+    #studies .drawing463{align-self:stretch;display:grid;align-items:center}
+    #monitoring .shell{min-height:clamp(400px,33vw,570px)}
+    .inner5 main .related22.plate36{min-height:clamp(360px,30vw,510px)}
+  }
+  @media(max-width:900px){
+    main .directory7{row-gap:44px}
+    #monitoring .note{padding-top:60px}
+    .inner5 main .related22.plate36{padding-top:60px}
+  }
+}
