@@ -5449,3 +5449,19 @@ html body #main .partners37 + .invitation32::before {
     width:210px;
   }
 }
+
+/* I.132 (approved by the owner 2026-12-29) · Requested by the owner 2026-12-28.
+   One ladder of shadows for the things that float above the page. Light from above, the blur is twice the drop,
+   one number for each height: header 4, phone menu 12, windows 24. One dark green, #13201c, as in edition118.
+   Before: header 6/18, phone menu 22/25 with a negative spread, windows 30/90.
+   To go back: take edition132.css out of the list in src/build.mjs. */
+:root{
+  --sh-head:0 4px 8px #13201c1a;
+  --sh-menu:0 12px 24px #13201c24;
+  --sh-window:0 24px 48px #13201c47;
+}
+html .edition32 .ovl :is(#fmd,#pmd){box-shadow:var(--sh-window)}
+/* The cut keeps the shadow below the menu: without it a faint line shows on the white header */
+html #top .mobile-menu nav{box-shadow:var(--sh-menu);clip-path:inset(0 0 -40px 0)}
+/* The same name as in edition118: the last one in the file is used */
+@keyframes lift118{to{box-shadow:var(--sh-head)}}
