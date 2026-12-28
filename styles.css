@@ -5465,3 +5465,22 @@ html .edition32 .ovl :is(#fmd,#pmd){box-shadow:var(--sh-window)}
 html #top .mobile-menu nav{box-shadow:var(--sh-menu);clip-path:inset(0 0 -40px 0)}
 /* The same name as in edition118: the last one in the file is used */
 @keyframes lift118{to{box-shadow:var(--sh-head)}}
+
+/* I.133 (accepted by the owner 2026-12-29) · Brief GRIDEC-Mobile-HY-EN of the owner, 2026-12-29.
+   Three blocks, phone and tablet only. Nothing changes from 901px up.
+   To go back: take edition133.css out of the list in src/build.mjs. */
+/* 1. Home, monitoring block: less empty space between the button and the wave (68vw before) */
+@media(max-width:900px){
+  :is(html,#_#_#_#_#_) .tpl-home #main #monitoring.monitor .note{padding-bottom:58vw}
+}
+@media(max-width:600px){
+  /* 2. "About GRIDEC", beige block: a larger wave, so that the dots stay apart (210px before).
+     The top edge stays 105px above the bottom of the block; the added height goes below the edge. */
+  html body #main #outcome.office37::before{
+    --wave133:clamp(224px,62vw,252px);
+    width:var(--wave133);
+    bottom:calc(105px - var(--wave133)/2);
+  }
+  /* 3. "Cooperation", green strip: no wave behind the button */
+  html body #main .partners37 + #contact.invitation32::before{display:none}
+}
