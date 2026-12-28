@@ -5327,3 +5327,68 @@ html body.tpl-direction #main .cases30 + #related.plate36::after {
     left:32% !important;
   }
 }
+
+/* I.130 (approved by the owner 2026-12-28) · Requested by the owner 2026-12-28.
+   1. Enquiry form: the text in the fields is 16px in HY and EN (EN was 17px).
+   2. The pale dotted wave of I.129 on two company pages: "About GRIDEC", beige cooperation block, the empty place under
+      the heading; "Cooperation", the green strip, the empty place between the heading and the button.
+   To go back: take edition130.css out of the list in src/build.mjs. */
+html #fovl #fmd #ptfForm :is(input,textarea) {
+  font-size:16px;
+}
+html body #main .office37,
+html body #main .partners37 + .invitation32 {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+html body #main .office37::before,
+html body #main .partners37 + .invitation32::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  background:url(/img/gridec-watermark.svg) center/100% 100% no-repeat;
+}
+html body #main .office37::before {
+  left:0;
+  bottom:0;
+  width:45%;
+  height:72%;
+  opacity:.34;
+  mask-image:linear-gradient(90deg,#000 70%,transparent);
+}
+html body #main .partners37 + .invitation32::before {
+  left:36%;
+  bottom:0;
+  width:46%;
+  height:100%;
+  opacity:.34;
+  mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);
+}
+@media(max-width:1200px){
+  html body #main .partners37 + .invitation32::before {
+    left:47%;
+    width:25%;
+  }
+}
+@media(max-width:900px){
+  /* The free place under the button is 105px high at every width. */
+  html body #main .office37::before {
+    width:100%;
+    height:92px;
+    mask-image:none;
+  }
+  html body #main .partners37 + .invitation32::before {
+    left:auto;
+    right:0;
+    width:52%;
+    height:60%;
+    mask-image:linear-gradient(90deg,transparent,#000 40%);
+  }
+}
+@media(max-width:480px){
+  html body #main .partners37 + .invitation32::before {
+    width:38%;
+  }
+}
