@@ -5214,3 +5214,116 @@ html[lang=hy] #archive .log36 .track36:nth-child(2)>span{display:flex;align-item
   @media(max-width:345px){h2:lang(hy){font-size:21px}}   /* one 21-letter word stays on one line */
   @media(prefers-reduced-motion:reduce){.arrow{transition:none} a:is(:hover,:focus-visible) .arrow{transform:none}}
 }
+
+/* I.128 (approved by the owner 2026-12-28) · One scale of text sizes and one green for text, HY and EN.
+   Texts, fonts, photos and the English H1 sizes stay the same. Hover and chosen states keep their colours.
+   note 14 · ui 15 (buttons, footer) · label 16-18 (menu, links; links are 15 on phones) · text 16-20 · sub 18-23 (row and card names). H2 stay as they are: larger ones broke into more lines.
+   To go back: take edition128.css out of the list in src/build.mjs. */
+:root{
+  --s-note:14px;
+  --s-ui:15px;
+  --s-label:clamp(16px,1.12vw,18px);
+  --s-text:clamp(1rem,.835rem + .34vw,1.28rem);
+  --s-sub:clamp(18px,11px + .625vw,23px);
+  --s-green:#164d3e;
+  --s-copper:#95441d;
+}
+:is(html,#_#_#_#_#_) body{
+  main figure figcaption,main .cascade-credit,main .cascade-credit a{font-size:var(--s-note)}
+
+  main :is(a.key,a.more,a.btn.v4-btn,button.write35){font-size:var(--s-ui)}
+
+  .site-header .nav a,
+  main :is(.join .people a,.track36,.track36 span),
+  #footer footer.site-footer .fgrid .fcon a{font-size:var(--s-label)}
+
+  /* Links. On phones they stay at 15, so long ones do not break into one more line */
+  main :is(a.shortcut,a.link37,.v4-link,.energy127 a,.topics30 a,.use17>summary,.cases30 details>summary){font-size:var(--s-label)}
+  @media(max-width:900px){main :is(a.shortcut,a.link37,.v4-link,.energy127 a,.topics30 a,.use17>summary,.cases30 details>summary){font-size:var(--s-ui)}}
+
+  main :is(.opening .intro p,.mast28 .text7 p,.metal29 .text7 p){font-size:var(--s-text)}
+
+  .mobile-menu nav a,
+  main :is(#studies .job h3,.alloy .places h3,.directory7 .v4-opt h2,.answers22 summary,.point27 label,.cases30 dt),
+  main :is(.c7-head,.v4-result,.out30) h3{font-size:var(--s-sub)}
+
+  main :is(a.shortcut,a.link37,.v4-link,.energy127 a,.topics30 a,.use17>summary,.cases30 details>summary,.answers22 summary):not(:hover,:active),
+  main .alloy .places .sector03-row.is-on h3,
+  main .point27 input:not(:checked)+label:not(:hover),
+  main .log36 .track36{color:var(--s-green)}
+  #top .mobile-menu nav a:not([aria-current]){color:var(--ink-b,#13201c)}
+  #top .mobile-menu nav a[aria-current]{color:var(--s-copper)}
+}
+
+/* ── The same look in HY and EN, no jump when the language changes (owner, 2026-12-28) ──
+   Small letters already match (I.117). Here: one distance between lines, one size for list rows and the language button,
+   the 4% smaller Armenian H1 of I.126 on every page, and one fixed place for the H1 on wide screens. */
+:is(html,#_#_#_#_#_) body{
+  main :is(p,dd,.paired li,.paired li span,.paired li strong){line-height:1.55}
+  main .answers22 .paired li{font-size:var(--s-text)}
+  .site-header .lang,.site-header .lang span{font-size:var(--s-note)}
+
+  main :is(.mast28,.metal29) .text7 h1:lang(hy){font-size:clamp(26.88px,2.88vw,49.92px);line-height:1.2083}
+  main .directory7 h1:lang(hy){font-size:clamp(28.8px,3.024vw,51.84px);line-height:1.2083}
+  @media(max-width:900px){
+    main :is(.mast28,.metal29) .text7 h1:lang(hy){font-size:clamp(24px,7.104vw,44.16px)}
+    main .directory7 h1:lang(hy){font-size:clamp(26.88px,7.68vw,46.08px)}
+  }
+  @media(min-width:901px){main :is(.mast28,.metal29) .text7{align-self:start;padding-top:clamp(100px,8.4vw,160px)}}
+}
+
+/* I.129 (approved by the owner 2026-12-28) · GRIDEC-DF-v2, supplied by the owner 2026-12-28.
+   D: home, monitoring block: the same pale dotted wave as in F, in place of the meter photo. The three sine waves of the
+      package were left out: they competed with the voltage chart just above (owner, 2026-12-28).
+   F: energy page, block after .cases30: a pale dotted wave over the meter photo.
+   To go back: take edition129.css out of the list in src/build.mjs. */
+html body.tpl-home #main #monitoring.monitor::before {
+  background-image:url(/img/gridec-watermark.svg) !important;
+  background-size:100% 100% !important;
+  mask-image:linear-gradient(90deg,transparent,#000 30%) !important;
+  width:56% !important;
+  max-width:none !important;
+  aspect-ratio:auto !important;
+  left:auto !important;
+  height:100% !important;
+  right:0 !important;
+  opacity:.34 !important;
+}
+html body.tpl-direction #main .cases30 + #related.plate36::after {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  pointer-events:none !important;
+  inset:auto auto 0 17% !important;
+  width:46% !important;
+  height:72% !important;
+  background:url(/img/gridec-watermark.svg) center/100% 100% no-repeat !important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 34%,#000 76%,transparent 88%) !important;
+  opacity:.14 !important;
+  z-index:0 !important;
+  transform:none !important;
+  border:0 !important;
+}
+@media(max-width:900px){
+  html body.tpl-home #main #monitoring.monitor::before {
+    height:62vw !important;
+    width:100% !important;
+    mask-image:linear-gradient(transparent,#000 20%) !important;
+  }
+  html body.tpl-direction #main .cases30 + #related.plate36::after {
+    width:78% !important;
+    height:min(28vw,130px) !important;
+    left:34% !important;
+    bottom:58vw !important;
+    mask-image:linear-gradient(90deg,transparent 15%,#000 45%,#000 62%,transparent 87%) !important;
+  }
+}
+
+@media(max-width:480px){
+  html body.tpl-direction #main .cases30 + #related.plate36::after {
+    height:20vw !important;
+    bottom:60vw !important;
+    width:76% !important;
+    left:32% !important;
+  }
+}
