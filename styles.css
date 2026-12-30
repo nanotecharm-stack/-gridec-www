@@ -5484,3 +5484,12 @@ html #top .mobile-menu nav{box-shadow:var(--sh-menu);clip-path:inset(0 0 -40px 0
   /* 3. "Cooperation", green strip: no wave behind the button */
   html body #main .partners37 + #contact.invitation32::before{display:none}
 }
+
+/* I.138 (owner's request 2026-12-30) · "Equipment selection", block "Applications": the title and the link on the left stay in view
+   while the examples on the right scroll, as before R4 (finish.css, .signature22). They stop at the end of the examples.
+   Phone and tablet, one column: no movement, as before. To go back: take edition138.css out of the list in src/build.mjs
+   and the box .lead138 out of cases30() in src/templates.mjs. */
+.lead138{grid-column:1/-1;display:inherit;grid-template-columns:inherit;gap:inherit;align-items:inherit}
+@media(min-width:961px){
+  .inner5 .lead138>.topics30{position:sticky;top:132px}
+}
